@@ -192,8 +192,11 @@ IN_PREP = [
 ]
 
 TALKS = [
-    ("2026", f"{S('Ramirez, D.A.')}, {S('Z. Karim')}, {S('A. Mohamed')}, {S('A.L. Tholborn')}, {ME2}. (2026). <span class=\"title\">New SNPio features for estimating linkage disequilibrium and effective population size.</span> 59th Annual Conference of the Metropolitan Association of College &amp; University Biologists (MACUB), Seton Hall University, South Orange, NJ. Poster."),
-    ("2026", f"{S('Sharabi, N.')}, {S('D.R. Monaco')}, T.K. Chafin, S.M. Mussmann, {ME2}. (2026, April). <span class=\"title\">SNPio: A Python API for population genomic SNP analysis.</span> Petersheim Academic Exposition Biosymposium, Seton Hall University, South Orange, NJ. Poster. <strong>3rd place, poster competition.</strong>"),
+    ("2026", f"{S('Ramirez, D.A.')}, {S('Z. Karim')}, {S('A. Mohamed')}, {S('A.L. Tholborn')}, {ME2}. (2026, November). <span class=\"title\">New SNPio features for estimating linkage disequilibrium and effective population size.</span> 59th Annual Conference of the Metropolitan Association of College &amp; University Biologists (MACUB), Seton Hall University, South Orange, NJ. Poster."),
+    ("2026", f"{ME} (2026, September 24). <span class=\"title\">From genotypes to biological shapes.</span> Seton Hall University Department of Biology Seminar Series, South Orange, NJ. Talk."),
+    ("2026", f"{ME} (2026, April 22). <span class=\"title\">Harnessing AI for genetic data analysis.</span> Faculty Expo, Petersheim Academic Exposition, Seton Hall University, South Orange, NJ. Talk."),
+    ("2026", f"{S('Sharabi, N.')}, {S('D.R. Monaco')}, T.K. Chafin, S.M. Mussmann, {ME2}. (2026, April). <span class=\"title\">SNPio: A Python API for population genomic SNP analysis.</span> Petersheim Academic Exposition Biosymposium, Seton Hall University, South Orange, NJ. Poster."),
+    ("2026", f"{ME} (2026, February 19). <span class=\"title\">Progress toward an integrated population genomic workflow.</span> Seton Hall University Department of Biology Seminar Series, South Orange, NJ. Talk."),
     ("2025", f"{S('Monaco, D.')}, {S('N. Sharabi')}, {ME2}. (2025, April). <span class=\"title\">SNPio: A Python package for population genomic analysis.</span> Petersheim Academic Exposition Biosymposium, Seton Hall University, South Orange, NJ. Poster."),
     ("2023", "Douglas, M.R., T.K. Chafin, Z.D. Zbinden, B.T. Martin, M.C. Gray, J.R. Ballard, C.R. Middaugh, M.E. Douglas. (2023, October). <span class=\"title\">Is it real? Testing drivers of spatial patterns in disease susceptibility in white-tailed deer.</span> 77th Annual Conference, Southeastern Association of Fish &amp; Wildlife Agencies, Corpus Christi, TX."),
     ("2023", "Douglas, M.E., M.R. Douglas, T.K. Chafin, Z.D. Zbinden, B.T. Martin, J.S. Tiemann, D.R. Edds, J. Hofmeier. (2023, October). <span class=\"title\">Riverscape drivers of population differentiation in Neosho madtom, a short-range endemic.</span> 77th Annual Conference, Southeastern Association of Fish &amp; Wildlife Agencies, Corpus Christi, TX."),
@@ -215,21 +218,20 @@ TALKS = [
 ]
 
 NEWS = [
+    dict(date="November 2026", title="Diego Ramirez presents new SNPio features at MACUB",
+         img=("macub2026-ramirez.jpg", "Diego Ramirez holding his certificate of research presentation in front of his SNPio poster at MACUB 2026"),
+         text="Diego presented his poster, <em>New SNPio Features for Estimating Linkage Disequilibrium and Effective "
+              "Population Size</em>, at the 59th Annual Conference of the Metropolitan Association of College &amp; "
+              "University Biologists (MACUB), hosted at Seton Hall University."),
     dict(date="July 2026", title="SNPio is published in BMC Bioinformatics!",
          img=None,
          text=f"Our paper describing SNPio, the lab's Python toolkit for population genomic data processing, is out in "
               f"<em>BMC Bioinformatics</em>. Huge congratulations to Seton Hall student co-authors Domenico Monaco and "
               f"Nadine Sharabi. <a href=\"https://doi.org/10.1186/s12859-026-06546-5\" {ext}>Read the paper</a>."),
-    dict(date="2026", title="Diego Ramirez presents new SNPio features at MACUB",
-         img=("macub2026-ramirez.jpg", "Diego Ramirez holding his certificate of research presentation in front of his SNPio poster at MACUB 2026"),
-         text="Diego presented his poster, <em>New SNPio Features for Estimating Linkage Disequilibrium and Effective "
-              "Population Size</em>, at the 59th Annual Conference of the Metropolitan Association of College &amp; "
-              "University Biologists (MACUB), hosted at Seton Hall University."),
     dict(date="April 2026", title="Two poster prizes at the Petersheim Biosymposium!",
          img=("petersheim2026-team.jpg", "Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno with the SNPio poster at the 2026 Petersheim Biosymposium"),
-         text="Martin Lab students took home two podium spots in the Petersheim Biosymposium poster competition: "
-              "<strong>Adriano P. La Bruno won 2nd place</strong> and <strong>Domenico Monaco won 3rd place</strong>. "
-              "Domenico, Nadine Sharabi, and Adriano presented <em>SNPio: A Python API for Population Genomic SNP "
+         text="Overall, the Martin Lab took <strong>2nd and 3rd place</strong> in the Petersheim Biosymposium poster "
+              "competition. Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno presented <em>SNPio: A Python API for Population Genomic SNP "
               "Analysis</em>. So proud of you all!"),
     dict(date="2025", title="GeoGenIE is published in Bioinformatics Advances",
          img=None,
@@ -317,7 +319,7 @@ def build_index():
                  the University of Texas at Tyler, studying the phylogeography of North American box turtles, and my Ph.D.
                  in Biological Sciences at the University of Arkansas (2021), where my dissertation examined the dynamics of
                  hybrid zones at a continental scale.</p>
-              <p>Along the way I fell hard for code. I built machine-learning models and AWS back-end tools as a Learning
+              <p>Along the way I fell in love with coding. I built machine-learning models and AWS back-end tools as a Learning
                  Resources Developer at the University of Arkansas Global Campus, then worked in industry as a Senior
                  Bioinformatics Analyst at Asuragen (Bio-Techne), developing algorithms for clinical Oxford Nanopore
                  sequencing data. After a postdoc back at Arkansas, I joined Seton Hall University in 2024.</p>
@@ -334,7 +336,7 @@ def build_index():
                 <li><span class="icon" style="background:var(--lime)"><i class="fa-solid fa-football" aria-hidden="true"></i></span>
                     <span>I'm an avid fantasy football player, currently in <strong>13 dynasty leagues</strong> (yes, thirteen).</span></li>
                 <li><span class="icon" style="background:var(--sky)"><i class="fa-solid fa-baseball" aria-hidden="true"></i></span>
-                    <span>Fantasy baseball too. My scouting reports are basically a side research program.</span></li>
+                    <span>I play fantasy baseball too.</span></li>
                 <li><span class="icon" style="background:#FFB3DF"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
                     <span>Lifelong Star Trek fan. <em>Deep Space Nine</em> and <em>The Next Generation</em> are the best Treks. Engage!</span></li>
                 <li><span class="icon" style="background:var(--butter)"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
@@ -349,7 +351,7 @@ def build_index():
             <div class="card accent-lime">
               <h2>Lab News</h2>
               <ul class="timeline">{news_items}</ul>
-              <a class="btn pink" href="news.html">All news &amp; wins</a>
+              <a class="btn pink" href="news.html">More Martin Lab news</a>
             </div>
             <div class="card accent-violet">
               <h2>Our Software</h2>
@@ -469,31 +471,31 @@ def build_people():
           </section>
 
           <section aria-labelledby="ugrads">
-            <h2 id="ugrads">Student Researchers</h2>
-            <div class="grid grid-3">
-              <div class="card accent-lime person">
-                <img src="assets/images/lab/macub2026-ramirez.jpg" alt="Diego Ramirez with his SNPio poster" loading="lazy">
-                <h3>Diego Ramirez</h3>
-                <p class="role">SNPio: linkage disequilibrium &amp; effective population size</p>
-                <p>Presented new SNPio features at the 59th MACUB conference (2026).</p>
-              </div>
-              <div class="card accent-orange person">
-                <img src="assets/images/lab/petersheim2026-monaco.jpg" alt="Domenico Monaco with the SNPio poster" loading="lazy">
-                <h3>Domenico Monaco</h3>
-                <p class="role">SNPio development</p>
-                <p>Co-author on the SNPio paper in <em>BMC Bioinformatics</em>; 3rd place, Petersheim Biosymposium poster competition (2026).</p>
-              </div>
-              <div class="card accent-violet person">
-                <img src="assets/images/lab/petersheim2026-group.jpg" alt="Nadine Sharabi, Domenico Monaco, Adriano P. La Bruno and Dr. Martin with their poster" loading="lazy" style="object-position:center 40%">
-                <h3>Nadine Sharabi</h3>
-                <p class="role">SNPio development</p>
-                <p>Co-author on the SNPio paper in <em>BMC Bioinformatics</em>; presented SNPio at the Petersheim Biosymposium.</p>
-              </div>
+            <h2 id="ugrads">Undergraduate Student Researchers</h2>
+            <div class="card accent-lime">
+              <ul class="name-list name-cols">
+                <li>Alexander Gori</li>
+                <li>Charli Higgins</li>
+                <li>Falisha Johnson</li>
+                <li>Zeniah Karim</li>
+                <li>Ryan Korah</li>
+                <li>Adriano P. La Bruno</li>
+                <li>Matthew McAuliffe</li>
+                <li>Abdullh Mohamed</li>
+                <li>Domenico Monaco</li>
+                <li>John-David Otalora</li>
+                <li>Diego Ramirez</li>
+                <li>Nadine Sharabi</li>
+                <li>Aaron Tholborn</li>
+                <li>Ayush Varma</li>
+              </ul>
+            </div>
+            <div class="grid grid-3" style="margin-top:1.8rem">
               <div class="card accent-mint person">
                 <img src="assets/images/lab/petersheim2026-team.jpg" alt="Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno at the 2026 Petersheim Biosymposium" loading="lazy">
                 <h3>Adriano P. La Bruno</h3>
                 <p class="role">Student researcher</p>
-                <p>2nd place, Petersheim Biosymposium poster competition (2026).</p>
+                <p>Presented at the Petersheim Biosymposium (2026).</p>
               </div>
               <div class="card accent-pink person">
                 <img src="assets/images/lab/mcauliffe-lab.jpg" alt="Matthew McAuliffe working at a computer in the Martin Lab" loading="lazy" style="object-position:center 30%">
@@ -501,12 +503,30 @@ def build_people():
                 <p class="role">Student researcher</p>
                 <p>Doing computational research in the Martin Lab.</p>
               </div>
+              <div class="card accent-orange person">
+                <img src="assets/images/lab/petersheim2026-monaco.jpg" alt="Domenico Monaco with the SNPio poster" loading="lazy">
+                <h3>Domenico Monaco</h3>
+                <p class="role">SNPio development</p>
+                <p>Co-author on the SNPio paper in <em>BMC Bioinformatics</em>; presented SNPio at the Petersheim Biosymposium.</p>
+              </div>
+              <div class="card accent-lime person">
+                <img src="assets/images/lab/macub2026-ramirez.jpg" alt="Diego Ramirez with his SNPio poster" loading="lazy">
+                <h3>Diego Ramirez</h3>
+                <p class="role">SNPio: linkage disequilibrium &amp; effective population size</p>
+                <p>Presented new SNPio features at the 59th MACUB conference (November 2026).</p>
+              </div>
+              <div class="card accent-violet person">
+                <img src="assets/images/lab/petersheim2026-group.jpg" alt="Nadine Sharabi, Domenico Monaco, Adriano P. La Bruno and Dr. Martin with their poster" loading="lazy" style="object-position:center 40%">
+                <h3>Nadine Sharabi</h3>
+                <p class="role">SNPio development</p>
+                <p>Co-author on the SNPio paper in <em>BMC Bioinformatics</em>; presented SNPio at the Petersheim Biosymposium.</p>
+              </div>
             </div>
           </section>
 
           <section class="card accent-lime" aria-labelledby="join">
             <h2 id="join">Join the Lab!</h2>
-            <p>I'm recruiting graduate (M.S.) and undergraduate students interested in genomics, evolution, machine learning,
+            <p>I'm recruiting graduate (M.S. and Ph.D.) and undergraduate students interested in genomics, evolution, machine learning,
                or software development. You don't need to know how to code yet. If you're curious and motivated, send me an
                email with a little about yourself and what excites you.</p>
             <a class="btn pink" href="contact.html">Contact me</a>
@@ -635,15 +655,6 @@ def build_cv():
               <p>Machine and deep learning, population genomics and phylogenomics, software engineering, data visualization,
                  and more than 12 years of genomic data analysis in academia and industry.</p>
             </div>
-            <div class="card accent-cyan">
-              <h2>Service</h2>
-              <p><strong>Seton Hall University:</strong> Nominations and Elections Committee (elected, 2-year term);
-                 Petersheim Biosymposium Planning Committee; Petersheim poster competition judge; Graduate Student Open House
-                 representative for Biological Sciences.</p>
-              <p><strong>Peer review:</strong> Manuscript reviewer for <em>Molecular Ecology Resources</em>, <em>Molecular Phylogenetics and Evolution</em>, <em>Zoological Journal of the Linnean Society</em>, <em>Systematic Biology</em>, <em>PLoS Computational
-                 Biology</em>, <em>PLoS One</em>, <em>Journal of Open Source Software</em>, <em>Biological Journal of the Linnean
-                 Society</em>, <em>Journal of Herpetology</em>, <em>Chelonian Conservation and Biology</em>, and <em>Biology</em> (MDPI).</p>
-            </div>
           </section>
         </div>"""
     page("education.html", "CV", body)
@@ -691,7 +702,7 @@ def build_research():
          "Where did this sample come from? GeoGenIE uses deep learning to predict geographic origin from genome-wide SNPs, "
          "with data augmentation and outlier detection that reduce the reference panel needed and improve accuracy in "
          "undersampled regions. Applications include wildlife forensics, management, and conservation."),
-        ("pg-sui-logo.png", "lime", "AI-based Missing Data Imputation (PG-SUI)",
+        ("pg-sui-logo.png", "lime", "AI-enabled Missing Genotype Imputation (PG-SUI)",
          "Missing data is everywhere in population genomics and biases results. PG-SUI uses supervised and unsupervised "
          "machine- and deep-learning models to impute missing genotypes, so researchers can make full use of incomplete "
          "datasets without extra sequencing."),
@@ -704,8 +715,8 @@ def build_research():
          "genomics, I study how hybridization and introgression shape species, from box turtles and massasauga rattlesnakes "
          "to desert fishes, and how human activity changes those dynamics."),
         ("collaboration-logo.png", "mint", "Collaborations & Future Directions",
-         "I work with ecologists, evolutionary biologists, wildlife agencies, and computer scientists on questions ranging "
-         "from chronic wasting disease genetics in white-tailed deer to riverscape genomics of endemic fishes. Going forward, "
+         "I work with a variety of collaborators across various research fields ranging from biomedical to conservation "
+         "genetics to evolutionary biology. Going forward, "
          "I want to keep making AI genuinely accessible to biologists through intuitive software, training, and teaching."),
     ]
     cards = "".join(f"""
