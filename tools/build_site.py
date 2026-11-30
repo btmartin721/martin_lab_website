@@ -351,7 +351,7 @@ def build_index():
             <div class="card accent-lime">
               <h2>Lab News</h2>
               <ul class="timeline">{news_items}</ul>
-              <a class="btn pink" href="news.html">All news &amp; wins</a>
+              <a class="btn pink" href="news.html">More Martin Lab news</a>
             </div>
             <div class="card accent-violet">
               <h2>Our Software</h2>
