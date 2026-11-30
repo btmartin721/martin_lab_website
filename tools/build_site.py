@@ -170,6 +170,7 @@ def S(x):  # student mentee marker
 PUBS = [
     ("2026", f"{ME}, {S('D.R. Monaco')}, {S('N. Sharabi')}, S.M. Mussmann, T.K. Chafin. 2026. <span class=\"title\">SNPio: A Python interface for population genomic data processing.</span> <em>BMC Bioinformatics</em> 27(1): 225.", "10.1186/s12859-026-06546-5"),
     ("2025", f"{ME}, Z.D. Zbinden, M.E. Douglas, M.R. Douglas, T.K. Chafin. 2025. <span class=\"title\">GeoGenIE: A deep learning approach to predict geographic provenance of biodiversity samples from genomic SNPs.</span> <em>Bioinformatics Advances</em> 5(1): vbaf250.", "10.1093/bioadv/vbaf250"),
+    ("2025", f"Zbinden, Z.D., T.K. Chafin, J.S. Tiemann, D.S. Edds, {ME2}, J. Hofmeier, M.E. Douglas, M.R. Douglas. 2025. <span class=\"title\">Historic and contemporary selection define conservation units for a short-range endemic within an anthropogenically-altered riverscape.</span> <em>Global Ecology and Conservation</em> 62: e03783.", "10.1016/j.gecco.2025.e03783"),
     ("2024", f"Hughes, D.F., M.C. Allender, N.P. Bernstein, J.B. Iverson, C. Kolthoff, {ME2}, W.E. Meshaka Jr., B.M. Reed. 2024. <span class=\"title\"><i>Terrapene ornata</i> (Agassiz 1857): Ornate Box Turtle, Plains Box Turtle, Western Box Turtle, Desert Box Turtle, Tortuga de Caja Ornamentada.</span> In: Rhodin et al. (Eds.), Conservation Biology of Freshwater Turtles and Tortoises. <em>Chelonian Research Monographs</em> 5(18): 126.1&ndash;40.", "10.3854/crm.5.126.ornata.v1.2024"),
     ("2021", f"{ME}, T.K. Chafin, M.R. Douglas, M.E. Douglas. 2021. <span class=\"title\">ClineHelpR: an R package for genomic cline outlier detection and visualization.</span> <em>BMC Bioinformatics</em> 22(1): 1&ndash;10.", "10.1186/s12859-021-04423-x"),
     ("2021", f"Chafin, T.K., M.R. Douglas, M.R. Bangs, {ME2}, S.M. Mussmann, M.E. Douglas. 2021. <span class=\"title\">Taxonomic uncertainty and the anomaly zone: Phylogenomics disentangle a rapid radiation to resolve contentious species (<i>Gila robusta</i> complex) in the Colorado River.</span> <em>Genome Biology and Evolution</em> 13(9): evab200.", "10.1093/gbe/evab200"),
@@ -184,16 +185,16 @@ PUBS = [
 ]
 
 IN_PREP = [
-    f"{ME}, T.K. Chafin, et al. <span class=\"title\">PG-SUI: A machine learning API for population genomic supervised and unsupervised missing data imputation.</span> In preparation.",
-    f"{ME}, T.K. Chafin, et al. <span class=\"title\">Super Deli: A user-friendly machine learning API for delimiting species and populations.</span> In preparation.",
-    f"{ME}, M.R. Douglas, T.K. Chafin, S.P. Mackessy, J.S. Placyk Jr., A.T. Holycross, M.E. Douglas. <span class=\"title\">Relictual hybridization and biogeography of massasauga rattlesnakes (<i>Sistrurus</i> spp.).</span> In revision.",
-    f"Zbinden, Z.D., T.K. Chafin, J.S. Tiemann, D.S. Edds, {ME2}, J. Hofmeier, M.E. Douglas, M.R. Douglas. <span class=\"title\">Historic and contemporary selection define conservation units for a short-range endemic within an anthropogenically-altered riverscape.</span> In review.",
+    f"Chafin, T.K., J. Ni, {ME2}, M.R. Douglas, M.E. Douglas. <span class=\"title\">Unsupervised discriminant analysis of principal components for discovery and visualization of population genomic structure.</span> In review.",
+    f"Chafin, T.K., {ME2}, M.R. Douglas, M.E. Douglas. <span class=\"title\">Phylogenetic imputation of missing genotypes improves pathogen lineage assignment for genomic surveillance.</span> In review.",
+    f"Zbinden, Z.D., T.K. Chafin, N.R. Campbell, {ME2}, M.E. Douglas, M.R. Douglas. <span class=\"title\">Cost-effective population structure, sex-determination, and PRNP genotyping of white-tailed deer using GTseq.</span> In review.",
+    f"{ME}, T.K. Chafin, et al. <span class=\"title\">PG-SUI: Genotype imputation using unsupervised deep learning.</span> In preparation.",
 ]
 
 TALKS = [
     ("2026", f"{S('Ramirez, D.A.')}, {S('Z. Karim')}, {S('A. Mohamed')}, {S('A.L. Tholborn')}, {ME2}. (2026). <span class=\"title\">New SNPio features for estimating linkage disequilibrium and effective population size.</span> 59th Annual Conference of the Metropolitan Association of College &amp; University Biologists (MACUB), Seton Hall University, South Orange, NJ. Poster."),
-    ("2026", f"{S('Sharabi, N.')}, {S('D.R. Monaco')}, T.K. Chafin, S.M. Mussmann, {ME2}. (2026, April). <span class=\"title\">SNPio: A Python API for population genomic SNP analysis.</span> Petersheim Academic Exposition Biosymposium, Seton Hall University, South Orange, NJ. Poster."),
-    ("2025", f"{S('Monaco, D.')}, {S('N. Sharabi')}, {ME2}. (2025, April). <span class=\"title\">SNPio: A Python package for population genomic analysis.</span> Petersheim Academic Exposition Biosymposium, Seton Hall University, South Orange, NJ. Poster. <strong>3rd place, poster competition.</strong>"),
+    ("2026", f"{S('Sharabi, N.')}, {S('D.R. Monaco')}, T.K. Chafin, S.M. Mussmann, {ME2}. (2026, April). <span class=\"title\">SNPio: A Python API for population genomic SNP analysis.</span> Petersheim Academic Exposition Biosymposium, Seton Hall University, South Orange, NJ. Poster. <strong>3rd place, poster competition.</strong>"),
+    ("2025", f"{S('Monaco, D.')}, {S('N. Sharabi')}, {ME2}. (2025, April). <span class=\"title\">SNPio: A Python package for population genomic analysis.</span> Petersheim Academic Exposition Biosymposium, Seton Hall University, South Orange, NJ. Poster."),
     ("2023", "Douglas, M.R., T.K. Chafin, Z.D. Zbinden, B.T. Martin, M.C. Gray, J.R. Ballard, C.R. Middaugh, M.E. Douglas. (2023, October). <span class=\"title\">Is it real? Testing drivers of spatial patterns in disease susceptibility in white-tailed deer.</span> 77th Annual Conference, Southeastern Association of Fish &amp; Wildlife Agencies, Corpus Christi, TX."),
     ("2023", "Douglas, M.E., M.R. Douglas, T.K. Chafin, Z.D. Zbinden, B.T. Martin, J.S. Tiemann, D.R. Edds, J. Hofmeier. (2023, October). <span class=\"title\">Riverscape drivers of population differentiation in Neosho madtom, a short-range endemic.</span> 77th Annual Conference, Southeastern Association of Fish &amp; Wildlife Agencies, Corpus Christi, TX."),
     ("2023", "Edwards, C., B.T. Martin, et al. (2023, March). <span class=\"title\">A single long-range PCR and Nanopore sequencing method resolves F8, GBA, CYP21A2, SMN1, and TNXB variants that previously required multiple alternative technologies.</span> Annual Clinical Genetics Meeting (ACMG), Salt Lake City, UT. Poster."),
@@ -224,20 +225,25 @@ NEWS = [
          text="Diego presented his poster, <em>New SNPio Features for Estimating Linkage Disequilibrium and Effective "
               "Population Size</em>, at the 59th Annual Conference of the Metropolitan Association of College &amp; "
               "University Biologists (MACUB), hosted at Seton Hall University."),
-    dict(date="April 2026", title="SNPio team at the Petersheim Biosymposium",
+    dict(date="April 2026", title="Two poster prizes at the Petersheim Biosymposium!",
          img=("petersheim2026-team.jpg", "Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno with the SNPio poster at the 2026 Petersheim Biosymposium"),
-         text="Nadine Sharabi, Domenico Monaco, and Adriano P. La Bruno presented <em>SNPio: A Python API for Population "
-              "Genomic SNP Analysis</em> at Seton Hall's Petersheim Academic Exposition Biosymposium."),
-    dict(date="2025", title="Two poster prizes at the Petersheim Biosymposium",
-         img=("petersheim2025-martin-monaco.jpg", "Dr. Bradley Martin and Domenico Monaco with the SNPio poster at the April 2025 Petersheim Biosymposium"),
-         text="Martin Lab students swept two podium spots in the Petersheim Biosymposium poster competition: "
-              "<strong>Adrian (Adriano P. La Bruno) won 2nd place</strong> and <strong>Domenico Monaco won 3rd place</strong> "
-              "for his SNPio poster. So proud of you both!"),
+         text="Martin Lab students took home two podium spots in the Petersheim Biosymposium poster competition: "
+              "<strong>Adriano P. La Bruno won 2nd place</strong> and <strong>Domenico Monaco won 3rd place</strong>. "
+              "Domenico, Nadine Sharabi, and Adriano presented <em>SNPio: A Python API for Population Genomic SNP "
+              "Analysis</em>. So proud of you all!"),
     dict(date="2025", title="GeoGenIE is published in Bioinformatics Advances",
          img=None,
          text=f"GeoGenIE, our deep-learning tool for predicting the geographic origin of samples from genomic SNPs, is now "
               f"published in <em>Bioinformatics Advances</em>. <a href=\"https://doi.org/10.1093/bioadv/vbaf250\" {ext}>Read the paper</a> "
               f"or <a href=\"https://pypi.org/project/GeoGenIE/\" {ext}>pip install GeoGenIE</a>."),
+    dict(date="2025", title="Seton Hall research grant for AI in genomics",
+         img=None,
+         text="The lab received a Seton Hall University Research Council grant, <em>Harnessing AI for Genomic Data "
+              "Analysis</em>, to support our AI software development."),
+    dict(date="April 2025", title="The lab's first student poster",
+         img=("petersheim2025-martin-monaco.jpg", "Dr. Bradley Martin and Domenico Monaco with the SNPio poster at the April 2025 Petersheim Biosymposium"),
+         text="Domenico Monaco and Nadine Sharabi presented the lab's first student poster, <em>SNPio: A Python Package "
+              "for Population Genomic Analysis</em>, at Seton Hall's Petersheim Biosymposium."),
     dict(date="Fall 2024", title="The Martin Lab opens at Seton Hall University",
          img=None,
          text="Dr. Martin joined the Department of Biological Sciences at Seton Hall University as Assistant Professor of "
@@ -475,7 +481,7 @@ def build_people():
                 <img src="assets/images/lab/petersheim2026-monaco.jpg" alt="Domenico Monaco with the SNPio poster" loading="lazy">
                 <h3>Domenico Monaco</h3>
                 <p class="role">SNPio development</p>
-                <p>Co-author on the SNPio paper in <em>BMC Bioinformatics</em>; 3rd place, Petersheim Biosymposium poster competition.</p>
+                <p>Co-author on the SNPio paper in <em>BMC Bioinformatics</em>; 3rd place, Petersheim Biosymposium poster competition (2026).</p>
               </div>
               <div class="card accent-violet person">
                 <img src="assets/images/lab/petersheim2026-group.jpg" alt="Nadine Sharabi, Domenico Monaco, Adriano P. La Bruno and Dr. Martin with their poster" loading="lazy" style="object-position:center 40%">
@@ -485,9 +491,9 @@ def build_people():
               </div>
               <div class="card accent-mint person">
                 <img src="assets/images/lab/petersheim2026-team.jpg" alt="Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno at the 2026 Petersheim Biosymposium" loading="lazy">
-                <h3>Adriano (Adrian) P. La Bruno</h3>
+                <h3>Adriano P. La Bruno</h3>
                 <p class="role">Student researcher</p>
-                <p>2nd place, Petersheim Biosymposium poster competition.</p>
+                <p>2nd place, Petersheim Biosymposium poster competition (2026).</p>
               </div>
               <div class="card accent-pink person">
                 <img src="assets/images/lab/mcauliffe-lab.jpg" alt="Matthew McAuliffe working at a computer in the Martin Lab" loading="lazy" style="object-position:center 30%">
@@ -560,7 +566,7 @@ def build_teaching():
             <h2>Teaching Experience</h2>
             <p>I've taught university biology since 2010: General Biology labs at the University of Texas at Tyler, and
                Principles of Biology, Human Anatomy, Human Physiology, and Biology of Global Change at the University of
-               Arkansas, where I was instructor of record for more than 20 course sections before joining Seton Hall.</p>
+               Arkansas, where I was instructor of record for more than 20 course sections before joining Seton Hall. At Seton Hall I have also taught Ethical Research in Biology.</p>
           </section>
         </div>"""
     page("teaching.html", "Teaching", body)
@@ -631,7 +637,10 @@ def build_cv():
             </div>
             <div class="card accent-cyan">
               <h2>Service</h2>
-              <p>Manuscript reviewer for <em>Molecular Ecology Resources</em>, <em>Systematic Biology</em>, <em>PLoS Computational
+              <p><strong>Seton Hall University:</strong> Nominations and Elections Committee (elected, 2-year term);
+                 Petersheim Biosymposium Planning Committee; Petersheim poster competition judge; Graduate Student Open House
+                 representative for Biological Sciences.</p>
+              <p><strong>Peer review:</strong> Manuscript reviewer for <em>Molecular Ecology Resources</em>, <em>Molecular Phylogenetics and Evolution</em>, <em>Zoological Journal of the Linnean Society</em>, <em>Systematic Biology</em>, <em>PLoS Computational
                  Biology</em>, <em>PLoS One</em>, <em>Journal of Open Source Software</em>, <em>Biological Journal of the Linnean
                  Society</em>, <em>Journal of Herpetology</em>, <em>Chelonian Conservation and Biology</em>, and <em>Biology</em> (MDPI).</p>
             </div>
