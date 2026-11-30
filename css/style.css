@@ -303,6 +303,8 @@ main section { margin: 2.2rem 0; }
 .name-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
 .name-list li { font-weight: 600; }
 .name-list span { font-weight: 400; color: var(--ink-soft); }
+.name-list.name-cols { display: block; columns: 3 12rem; column-gap: 2rem; }
+.name-list.name-cols li { break-inside: avoid; margin-bottom: .6rem; }
 
 /* ==================== News ==================== */
 .news-list { display: grid; gap: 1.8rem; }
