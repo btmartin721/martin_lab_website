@@ -1,3 +1,17 @@
 # martin_lab_website
 
-My personal website for my research lab.
+Website for the Martin Lab (Bradley T. Martin, Ph.D., Seton Hall University), live at https://www.martin-lab.com and hosted on Netlify.
+
+It is a plain static site: the HTML files in the repo root are what Netlify serves, so there is no build step on deploy.
+
+## Editing content
+
+All pages share one header, menu, and footer, and most content (publications, talks, news, software, courses) lives in lists at the top of `tools/build_site.py`. To change the site:
+
+1. Edit `tools/build_site.py` (for example, add a paper to `PUBS` or a news item to `NEWS`).
+2. Regenerate the pages from the repo root: `python3 tools/build_site.py .`
+3. Commit the changed `.html` files along with the script.
+
+Styles are in `css/style.css` (90s retro palette tokens at the top, with light and dark modes). Photos are in `assets/images/lab/` and the public CV PDF is `assets/cv/BradleyMartin_CV.pdf`.
+
+The contact form uses Netlify Forms, so keep the `data-netlify` attributes on it.

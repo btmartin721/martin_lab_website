@@ -1,140 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Publications - Bradley T. Martin</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-
-    <body>
-        <header>
-            <h1>Martin Lab</h1>
-            <div class="index-item">
-                <h2>Publications</h2>
-            </div>
-        </header>
-        <nav>
-            <ul id="menu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications | Martin Lab, Seton Hall University</title>
+    <meta name="description" content="Martin Lab at Seton Hall University. Bradley T. Martin, Ph.D., Assistant Professor of Genomic Data Science &amp; Systems Biology: AI and machine learning for population genomics, open-source bioinformatics software, and evolution.">
+    <meta name="author" content="Bradley T. Martin, Ph.D.">
+    <meta name="theme-color" content="#49297E">
+    <link rel="canonical" href="https://www.martin-lab.com/publications.html">
+    <meta property="og:title" content="Publications | Martin Lab, Seton Hall University">
+    <meta property="og:description" content="Martin Lab at Seton Hall University. Bradley T. Martin, Ph.D., Assistant Professor of Genomic Data Science &amp; Systems Biology: AI and machine learning for population genomics, open-source bioinformatics software, and evolution.">
+    <meta property="og:image" content="https://www.martin-lab.com/assets/images/social-banner.png">
+    <meta property="og:url" content="https://www.martin-lab.com/publications.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Space+Grotesk:wght@400;600;700&amp;family=VT323&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">Martin Lab<small>Genomic Data Science @ Seton Hall</small></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="research.html">Research Interests</a></li>
-                <li><a href="people.html">People</a></li>
-                <li><a href="education.html">Education & Experience</a></li>
-                <li><a href="publications.html">Publications</a></li>
-                <li><a href="presentations.html">Conference Presentations</a>
-                </li>
+                <li><a href="research.html">Research</a></li>
                 <li><a href="software.html">Software</a></li>
+                <li><a href="publications.html" aria-current="page">Publications</a></li>
+                <li><a href="people.html">People</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="collaborators.html">Collaborators</a></li>
+                <li><a href="education.html">CV</a></li>
+                <li><a href="presentations.html">Talks & Posters</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <div class="page-banner">
+          <div class="wrap">
+            <h1>Publications</h1>
+            <p>Peer-reviewed articles, software papers, and work in progress. For the most current list and citation counts, see my <a href="https://scholar.google.com/citations?user=0IVAuBoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar profile</a>.</p>
+          </div>
+        </div>
+        <div class="wrap">
+          <label class="note" for="searchBar">Search by title, author, journal, or year</label>
+          <input class="search" type="search" id="searchBar" placeholder="Search publications…">
+          <p class="note"><span class="me">Bold</span> = Bradley T. Martin &middot; <span class="student">Name</span> = Seton Hall student mentee</p>
+          <section data-searchable aria-label="Peer-reviewed publications">
+            <h2>Peer-Reviewed</h2>
+            <h3 class="year-head">2026</h3>
+            <ul class="pub-list">
+              <li><span class="me">Martin, B.T.</span>, <span class="student">D.R. Monaco</span>, <span class="student">N. Sharabi</span>, S.M. Mussmann, T.K. Chafin. 2026. <span class="title">SNPio: A Python interface for population genomic data processing.</span> <em>BMC Bioinformatics</em> 27(1): 225. DOI: <a href="https://doi.org/10.1186/s12859-026-06546-5" target="_blank" rel="noopener noreferrer">10.1186/s12859-026-06546-5</a></li>
             </ul>
-        </nav>
-        <section>
-            <h2>Peer-Reviewed Publications</h2>
-            <input type="text" id="searchBar" onkeyup="searchPublications()"
-                placeholder="Search for publications...">
-            <ul id="publicationsList" class="publications-list">
-                <li>Martin, B.T., T.K. Chafin, M.R. Douglas, M.E. Douglas. 2021.
-                    <em>ClineHelpR: an R package for genomic cline outlier
-                        detection and visualization.</em> BMC Bioinformatics:
-                    22(1), 1-10. DOI: <a
-                        href="https://doi.org/10.1186/s12859-021-04423-x"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1186/s12859-021-04423-x</a>.
-                </li>
-                <li>Chafin, T.K., M.R. Douglas, M.R. Bangs, B.T. Martin, S.M.
-                    Mussmann, M.E. Douglas. 2021. <em>Taxonomic Uncertainty and
-                        the Anomaly Zone: Phylogenomics Disentangle a Rapid
-                        Radiation to Resolve Contentious Species (<i>Gila
-                            robusta</i> Complex) in the Colorado River.</em>
-                    Genome Biology and Evolution: 13(9), evab200. DOI: <a
-                        href="https://doi.org/10.1093/gbe/evab200"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1093/gbe/evab200</a>.</li>
-                <li>Chafin, T.K., Z.D. Zbinden, M.R. Douglas, B.T. Martin, C.R.
-                    Middaugh, M.C. Gray, J.R. Ballard, M.E. Douglas. 2021.
-                    <em>Spatial Population Genetics in Heavily Managed Species:
-                        Separating Patterns of Historical Translocation from
-                        Contemporary Gene Flow in White-tailed Deer.</em>
-                    Evolutionary Applications: 14(6), 1673-1689. DOI: <a
-                        href="https://doi.org/10.1111/eva.13233" target="_blank"
-                        rel="noopener noreferrer">10.1111/eva.13233</a>.
-                </li>
-                <li>Martin, B.T., T.K. Chafin, M.R. Douglas, J.S. Placyk, Jr.,
-                    R.D. Birkhead, C.A. Phillips, M.E. Douglas. 2021. <em>The
-                        Choices We Make and the Impacts They Have: Machine
-                        Learning and Species Delimitation in North American Box
-                        Turtles (<i>Terrapene</i> spp.).</em> Molecular Ecology
-                    Resources: 21(8), 2801-2817. DOI: <a
-                        href="https://doi.org/10.1111/1755-0998.13350"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1111/1755-0998.13350</a>.
-                </li>
-                <li>Martin, B.T., M.R. Douglas, T.K. Chafin, J.S. Placyk, Jr.,
-                    R.D. Birkhead, M.E. Douglas. 2020. <em>Contrasting
-                        Signatures of Introgression in North American Box Turtle
-                        (<i>Terrapene</i> spp.) Contact Zones.</em> Molecular
-                    Ecology: 29(21), 4186-4202. DOI: <a
-                        href="https://doi.org/10.1111/mec.15622" target="_blank"
-                        rel="noopener noreferrer">10.1111/mec.15622</a>.</li>
-                <li>Chafin, T.K., M.R. Douglas, B.T. Martin, Z.D. Zbinden, C.R.
-                    Middaugh, J.R. Ballard, M.C. Gray, D. White Jr., M.E.
-                    Douglas. 2020. <em>Age Structuring and Spatial Heterogeneity
-                        in Prion Protein Gene (PRNP) Polymorphism in
-                        White-tailed Deer.</em> Prion: 14(1), 238-248. DOI: <a
-                        href="https://doi.org/10.1080/19336896.2020.1832947"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1080/19336896.2020.1832947</a>.
-                </li>
-                <li>Chafin, T.K., M.R. Douglas, B.T. Martin, M.E. Douglas. 2019.
-                    <em>Hybridization Drives Genetic Erosion in Sympatric Desert
-                        Fishes of Western North America.</em> Heredity: 123,
-                    759-773. DOI: <a
-                        href="https://doi.org/10.1038/s41437-019-0259-2"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1038/s41437-019-0259-2</a>.
-                </li>
-                <li>Chafin, T.K., B.T. Martin, S.M. Mussmann, M.R. Douglas, M.E.
-                    Douglas. 2018. <em>FRAGMATIC: In Silico Locus Prediction and
-                        Its Utility in Optimizing ddRADseq Projects.</em>
-                    Conservation Genetics Resources: 2017, 1-4. DOI: <a
-                        href="https://doi.org/10.1007/s12686-017-0814-1"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1007/s12686-017-0814-1</a>.
-                </li>
-                <li>Martin, B.T., N.P. Bernstein, R.D. Birkhead, J.F. Koukl,
-                    S.M. Mussmann, J.S. Placyk, Jr. 2013. <em>Sequence-based
-                        Molecular Phylogenetics and Phylogeography of the
-                        American Box Turtles (<i>Terrapene</i> spp.) with
-                        Support from DNA Barcoding.</em> Molecular Phylogenetics
-                    and Evolution: 68, 119-134. DOI: <a
-                        href="https://doi.org/10.1016/j.ympev.2013.03.006"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1016/j.ympev.2013.03.006</a>.
-                </li>
-                <li>Martin, B.T., D.D. Goodding, N.B. Ford, J.S. Placyk, Jr.
-                    2013. <em>Sensory Mediation of Foraging Strategies in the
-                        Western Lesser Siren (<i>Siren intermedia
-                            nettingi</i>).</em> Journal of Herpetology: 47(1),
-                    75-77. DOI: <a href="https://doi.org/10.1670/11-209"
-                        target="_blank"
-                        rel="noopener noreferrer">10.1670/11-209</a>.</li>
+            <h3 class="year-head">2025</h3>
+            <ul class="pub-list">
+              <li><span class="me">Martin, B.T.</span>, Z.D. Zbinden, M.E. Douglas, M.R. Douglas, T.K. Chafin. 2025. <span class="title">GeoGenIE: A deep learning approach to predict geographic provenance of biodiversity samples from genomic SNPs.</span> <em>Bioinformatics Advances</em> 5(1): vbaf250. DOI: <a href="https://doi.org/10.1093/bioadv/vbaf250" target="_blank" rel="noopener noreferrer">10.1093/bioadv/vbaf250</a></li>
+              <li>Zbinden, Z.D., T.K. Chafin, J.S. Tiemann, D.S. Edds, <span class="me">B.T. Martin</span>, J. Hofmeier, M.E. Douglas, M.R. Douglas. 2025. <span class="title">Historic and contemporary selection define conservation units for a short-range endemic within an anthropogenically-altered riverscape.</span> <em>Global Ecology and Conservation</em> 62: e03783. DOI: <a href="https://doi.org/10.1016/j.gecco.2025.e03783" target="_blank" rel="noopener noreferrer">10.1016/j.gecco.2025.e03783</a></li>
             </ul>
-        </section>
-        <section>
-            <h2>Non-Refereed Publications</h2>
-            <ul>
-                <li>Martin, B.T., N.P. Bernstein, R.D. Birkhead, J.F. Koukl,
-                    S.M. Mussmann, J.S. Placyk Jr. 2014. <em>On the
-                        Reclassification of the Terrapene (Testudines:
-                        Emydidae): A Response to Fritz and Havaš.</em> Zootaxa:
-                    3835(2): 292–294.</li>
-                <!-- Add more non-refereed publications following this format -->
+            <h3 class="year-head">2024</h3>
+            <ul class="pub-list">
+              <li>Hughes, D.F., M.C. Allender, N.P. Bernstein, J.B. Iverson, C. Kolthoff, <span class="me">B.T. Martin</span>, W.E. Meshaka Jr., B.M. Reed. 2024. <span class="title"><i>Terrapene ornata</i> (Agassiz 1857): Ornate Box Turtle, Plains Box Turtle, Western Box Turtle, Desert Box Turtle, Tortuga de Caja Ornamentada.</span> In: Rhodin et al. (Eds.), Conservation Biology of Freshwater Turtles and Tortoises. <em>Chelonian Research Monographs</em> 5(18): 126.1&ndash;40. DOI: <a href="https://doi.org/10.3854/crm.5.126.ornata.v1.2024" target="_blank" rel="noopener noreferrer">10.3854/crm.5.126.ornata.v1.2024</a></li>
             </ul>
-        </section>
-        <footer>
-            <p>&copy; 2024 Bradley T. Martin</p>
-        </footer>
-        <script src="js/script.js"></script>
-    </body>
-
+            <h3 class="year-head">2021</h3>
+            <ul class="pub-list">
+              <li><span class="me">Martin, B.T.</span>, T.K. Chafin, M.R. Douglas, M.E. Douglas. 2021. <span class="title">ClineHelpR: an R package for genomic cline outlier detection and visualization.</span> <em>BMC Bioinformatics</em> 22(1): 1&ndash;10. DOI: <a href="https://doi.org/10.1186/s12859-021-04423-x" target="_blank" rel="noopener noreferrer">10.1186/s12859-021-04423-x</a></li>
+              <li>Chafin, T.K., M.R. Douglas, M.R. Bangs, <span class="me">B.T. Martin</span>, S.M. Mussmann, M.E. Douglas. 2021. <span class="title">Taxonomic uncertainty and the anomaly zone: Phylogenomics disentangle a rapid radiation to resolve contentious species (<i>Gila robusta</i> complex) in the Colorado River.</span> <em>Genome Biology and Evolution</em> 13(9): evab200. DOI: <a href="https://doi.org/10.1093/gbe/evab200" target="_blank" rel="noopener noreferrer">10.1093/gbe/evab200</a></li>
+              <li>Chafin, T.K., Z.D. Zbinden, M.R. Douglas, <span class="me">B.T. Martin</span>, C.R. Middaugh, M.C. Gray, J.R. Ballard, M.E. Douglas. 2021. <span class="title">Spatial population genetics in heavily managed species: Separating patterns of historical translocation from contemporary gene flow in white-tailed deer.</span> <em>Evolutionary Applications</em> 14(6): 1673&ndash;1689. DOI: <a href="https://doi.org/10.1111/eva.13233" target="_blank" rel="noopener noreferrer">10.1111/eva.13233</a></li>
+              <li><span class="me">Martin, B.T.</span>, T.K. Chafin, M.R. Douglas, J.S. Placyk Jr., R.D. Birkhead, C.A. Phillips, M.E. Douglas. 2021. <span class="title">The choices we make and the impacts they have: Machine learning and species delimitation in North American box turtles (<i>Terrapene</i> spp.).</span> <em>Molecular Ecology Resources</em> 21(8): 2801&ndash;2817. DOI: <a href="https://doi.org/10.1111/1755-0998.13350" target="_blank" rel="noopener noreferrer">10.1111/1755-0998.13350</a></li>
+            </ul>
+            <h3 class="year-head">2020</h3>
+            <ul class="pub-list">
+              <li><span class="me">Martin, B.T.</span>, M.R. Douglas, T.K. Chafin, J.S. Placyk Jr., R.D. Birkhead, M.E. Douglas. 2020. <span class="title">Contrasting signatures of introgression in North American box turtle (<i>Terrapene</i> spp.) contact zones.</span> <em>Molecular Ecology</em> 29(21): 4186&ndash;4202. DOI: <a href="https://doi.org/10.1111/mec.15622" target="_blank" rel="noopener noreferrer">10.1111/mec.15622</a></li>
+              <li>Chafin, T.K., M.R. Douglas, <span class="me">B.T. Martin</span>, Z.D. Zbinden, C.R. Middaugh, J.R. Ballard, M.C. Gray, D. White Jr., M.E. Douglas. 2020. <span class="title">Age structuring and spatial heterogeneity in prion protein gene (PRNP) polymorphism in white-tailed deer.</span> <em>Prion</em> 14(1): 238&ndash;248. DOI: <a href="https://doi.org/10.1080/19336896.2020.1832947" target="_blank" rel="noopener noreferrer">10.1080/19336896.2020.1832947</a></li>
+            </ul>
+            <h3 class="year-head">2019</h3>
+            <ul class="pub-list">
+              <li>Chafin, T.K., M.R. Douglas, <span class="me">B.T. Martin</span>, M.E. Douglas. 2019. <span class="title">Hybridization drives genetic erosion in sympatric desert fishes of western North America.</span> <em>Heredity</em> 123: 759&ndash;773. DOI: <a href="https://doi.org/10.1038/s41437-019-0259-2" target="_blank" rel="noopener noreferrer">10.1038/s41437-019-0259-2</a></li>
+            </ul>
+            <h3 class="year-head">2018</h3>
+            <ul class="pub-list">
+              <li>Chafin, T.K., <span class="me">B.T. Martin</span>, S.M. Mussmann, M.R. Douglas, M.E. Douglas. 2018. <span class="title">FRAGMATIC: in silico locus prediction and its utility in optimizing ddRADseq projects.</span> <em>Conservation Genetics Resources</em> 10: 325&ndash;328. DOI: <a href="https://doi.org/10.1007/s12686-017-0814-1" target="_blank" rel="noopener noreferrer">10.1007/s12686-017-0814-1</a></li>
+            </ul>
+            <h3 class="year-head">2013</h3>
+            <ul class="pub-list">
+              <li><span class="me">Martin, B.T.</span>, N.P. Bernstein, R.D. Birkhead, J.F. Koukl, S.M. Mussmann, J.S. Placyk Jr. 2013. <span class="title">Sequence-based molecular phylogenetics and phylogeography of the American box turtles (<i>Terrapene</i> spp.) with support from DNA barcoding.</span> <em>Molecular Phylogenetics and Evolution</em> 68: 119&ndash;134. DOI: <a href="https://doi.org/10.1016/j.ympev.2013.03.006" target="_blank" rel="noopener noreferrer">10.1016/j.ympev.2013.03.006</a></li>
+              <li><span class="me">Martin, B.T.</span>, D.D. Goodding, N.B. Ford, J.S. Placyk Jr. 2013. <span class="title">Sensory mediation of foraging strategies in the western lesser siren (<i>Siren intermedia nettingi</i>).</span> <em>Journal of Herpetology</em> 47(1): 75&ndash;77. DOI: <a href="https://doi.org/10.1670/11-209" target="_blank" rel="noopener noreferrer">10.1670/11-209</a></li>
+            </ul>
+            <h2 style="margin-top:2.4rem">In Review &amp; In Preparation</h2>
+            <ul class="pub-list"><li>Chafin, T.K., J. Ni, <span class="me">B.T. Martin</span>, M.R. Douglas, M.E. Douglas. <span class="title">Unsupervised discriminant analysis of principal components for discovery and visualization of population genomic structure.</span> In review.</li><li>Chafin, T.K., <span class="me">B.T. Martin</span>, M.R. Douglas, M.E. Douglas. <span class="title">Phylogenetic imputation of missing genotypes improves pathogen lineage assignment for genomic surveillance.</span> In review.</li><li>Zbinden, Z.D., T.K. Chafin, N.R. Campbell, <span class="me">B.T. Martin</span>, M.E. Douglas, M.R. Douglas. <span class="title">Cost-effective population structure, sex-determination, and PRNP genotyping of white-tailed deer using GTseq.</span> In review.</li><li><span class="me">Martin, B.T.</span>, T.K. Chafin, et al. <span class="title">PG-SUI: Genotype imputation using unsupervised deep learning.</span> In preparation.</li></ul>
+            <h2 style="margin-top:2.4rem">Non-Refereed</h2>
+            <ul class="pub-list"><li><span class="me">Martin, B.T.</span>, N.P. Bernstein, R.D. Birkhead, J.F. Koukl, S.M. Mussmann, J.S. Placyk Jr. 2014. <span class="title">On the reclassification of the <i>Terrapene</i> (Testudines: Emydidae): A response to Fritz and Hava&scaron;.</span> <em>Zootaxa</em> 3835(2): 292&ndash;294.</li></ul>
+            <p class="empty-msg note">No publications match that search.</p>
+          </section>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>&copy; 2026 Bradley T. Martin &middot; Department of Biological Sciences, Seton Hall University</p>
+            <ul class="footer-links">
+                <li><a href="mailto:bradley.martin@shu.edu">Email</a></li>
+                <li><a href="https://github.com/btmartin721" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://scholar.google.com/citations?user=0IVAuBoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+                <li><button class="theme-toggle" type="button">☾ Dark mode</button></li>
+            </ul>
+        </div>
+    </footer>
+</body>
 </html>
