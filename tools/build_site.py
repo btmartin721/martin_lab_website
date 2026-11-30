@@ -257,8 +257,8 @@ COURSES = [
     dict(name="Genetics", level="Undergraduate, sophomore level", accent="cyan", tag="cyan",
          text="The core principles of heredity, from Mendelian inheritance and DNA replication to gene expression, "
               "mutation, and population genetics."),
-    dict(name="AI for Biologists", level="BIOL elective for graduate students and undergraduate juniors &amp; seniors", accent="lime", tag="lime",
-         text="A hands-on introduction to machine learning and AI for biological data: what these models do, when to "
+    dict(name="AI for Biologists", level="New! First offered Spring 2027 &middot; BIOL elective for graduate students and undergraduate juniors &amp; seniors", accent="lime", tag="lime",
+         text="A brand-new course I developed: a hands-on introduction to machine learning and AI for biological data: what these models do, when to "
               "trust them, and how to apply them to real research questions."),
     dict(name="Human Genetics", level="Undergraduate", accent="violet", tag="orange",
          text="The genetics of human traits and disease, genomic variation, and the tools and ethics of modern "
@@ -566,7 +566,7 @@ def build_teaching():
             <h2>Teaching Experience</h2>
             <p>I've taught university biology since 2010: General Biology labs at the University of Texas at Tyler, and
                Principles of Biology, Human Anatomy, Human Physiology, and Biology of Global Change at the University of
-               Arkansas, where I was instructor of record for more than 20 course sections before joining Seton Hall. At Seton Hall I have also taught Ethical Research in Biology.</p>
+               Arkansas, where I was instructor of record for more than 20 course sections before joining Seton Hall. At Seton Hall I have also taught Ethical Research in Biology and Senior Seminar.</p>
           </section>
         </div>"""
     page("teaching.html", "Teaching", body)
