@@ -1,0 +1,234 @@
+{
+ "as_of": "December 2, 2026",
+ "sources_note": "PyPI all-time totals from pepy.tech (they include automated installs such as CI runs, so treat them as an upper bound). Last-30-day PyPI numbers from pypistats.org, excluding mirrors. Container pulls from Docker Hub, conda downloads from anaconda.org (btmartin721 channel), stars, forks and releases from GitHub and PyPI, and citations from OpenAlex.",
+ "tools": [
+  {
+   "name": "SNPio",
+   "anchor": "snpio",
+   "pypi_all": 109932,
+   "pypi_30d": 962,
+   "docker": 5806,
+   "conda": 371,
+   "stars": 3,
+   "forks": 1,
+   "releases": 109,
+   "first_release": "2023",
+   "docs": "https://snpio.readthedocs.io/",
+   "paper_doi": "10.1186/s12859-026-06546-5"
+  },
+  {
+   "name": "PG-SUI",
+   "anchor": "pg-sui",
+   "pypi_all": 54898,
+   "pypi_30d": 278,
+   "docker": 2313,
+   "conda": 199,
+   "stars": 3,
+   "forks": 2,
+   "releases": 63,
+   "first_release": "2023",
+   "docs": "https://pg-sui.readthedocs.io/",
+   "paper_doi": null
+  },
+  {
+   "name": "GeoGenIE",
+   "anchor": "geogenie",
+   "pypi_all": 6788,
+   "pypi_30d": 15,
+   "docker": null,
+   "conda": null,
+   "stars": 1,
+   "forks": 3,
+   "releases": 3,
+   "first_release": "2025",
+   "docs": null,
+   "paper_doi": "10.1093/bioadv/vbaf250"
+  },
+  {
+   "name": "ClineHelpR",
+   "anchor": "clinehelpr",
+   "pypi_all": null,
+   "pypi_30d": null,
+   "docker": 23392,
+   "conda": null,
+   "stars": 16,
+   "forks": 2,
+   "releases": null,
+   "first_release": "2020",
+   "docs": null,
+   "paper_doi": "10.1186/s12859-021-04423-x"
+  },
+  {
+   "name": "FRAGMATIC",
+   "anchor": "fragmatic",
+   "pypi_all": null,
+   "pypi_30d": null,
+   "docker": null,
+   "conda": null,
+   "stars": null,
+   "forks": null,
+   "releases": null,
+   "first_release": "2018",
+   "docs": null,
+   "paper_doi": "10.1007/s12686-017-0814-1"
+  }
+ ],
+ "citations": {
+  "source": "OpenAlex",
+  "total": 295,
+  "h_index": 9,
+  "i10_index": 9,
+  "works": 37,
+  "by_year": {
+   "2013": 5,
+   "2014": 4,
+   "2015": 7,
+   "2016": 7,
+   "2017": 3,
+   "2018": 7,
+   "2019": 11,
+   "2020": 23,
+   "2021": 63,
+   "2022": 35,
+   "2023": 31,
+   "2024": 28,
+   "2025": 34,
+   "2026": 37
+  },
+  "software_papers": {
+   "ClineHelpR": 18,
+   "FRAGMATIC": 31,
+   "GeoGenIE": 2,
+   "SNPio": 0
+  },
+  "top_papers": [
+   [
+    "Molecular phylogenetics &amp; phylogeography of American box turtles",
+    "Molecular Phylogenetics and Evolution, 2013",
+    "10.1016/j.ympev.2013.03.006",
+    52
+   ],
+   [
+    "Hybridization drives genetic erosion in sympatric desert fishes",
+    "Heredity, 2019",
+    "10.1038/s41437-019-0259-2",
+    44
+   ],
+   [
+    "FRAGMATIC: in silico locus prediction for ddRADseq",
+    "Conservation Genetics Resources, 2018",
+    "10.1007/s12686-017-0814-1",
+    31
+   ],
+   [
+    "Taxonomic uncertainty and the anomaly zone (<i>Gila robusta</i>)",
+    "Genome Biology and Evolution, 2021",
+    "10.1093/gbe/evab200",
+    29
+   ],
+   [
+    "Spatial population genetics in white-tailed deer",
+    "Evolutionary Applications, 2021",
+    "10.1111/eva.13233",
+    27
+   ],
+   [
+    "Machine learning and species delimitation in box turtles",
+    "Molecular Ecology Resources, 2021",
+    "10.1111/1755-0998.13350",
+    24
+   ]
+  ]
+ },
+ "countries_min": 20,
+ "notable": {
+  "journals": [
+   "Molecular Biology and Evolution",
+   "Molecular Ecology",
+   "Molecular Ecology Resources",
+   "Methods in Ecology and Evolution",
+   "Genome Biology and Evolution",
+   "BMC Biology",
+   "Heredity",
+   "Journal of Heredity",
+   "Plant Communications",
+   "Evolutionary Applications",
+   "Scientific Reports",
+   "BMC Genomics"
+  ],
+  "agencies": [
+   "U.S. Fish &amp; Wildlife Service",
+   "U.S. Forest Service",
+   "Bureau of Land Management",
+   "Natural Resources Canada (Canadian Forest Service)",
+   "Kansas Department of Wildlife &amp; Parks",
+   "Florida Museum of Natural History",
+   "Field Museum",
+   "Missouri Botanical Garden",
+   "New York Botanical Garden",
+   "Morton Arboretum",
+   "Cornell Lab of Ornithology",
+   "Leibniz Institute for the Analysis of Biodiversity Change",
+   "Stazione Zoologica Anton Dohrn"
+  ],
+  "universities": [
+   "Max Planck Institutes",
+   "Chinese Academy of Sciences",
+   "Polish Academy of Sciences",
+   "University of British Columbia",
+   "University of Calgary",
+   "University of G&ouml;ttingen",
+   "Charles University",
+   "Ume&aring; University",
+   "Aarhus University",
+   "Columbia University",
+   "University of Illinois Urbana-Champaign",
+   "University of Exeter",
+   "KAUST"
+  ],
+  "examples": [
+   [
+    "ClineHelpR",
+    "Spruce hybrid zones",
+    "Molecular Biology and Evolution, 2026",
+    "University of Calgary, UBC, Natural Resources Canada",
+    "10.1093/molbev/msag074"
+   ],
+   [
+    "ClineHelpR",
+    "Spruce introgression",
+    "BMC Biology, 2026",
+    "Chinese Academy of Sciences, Lanzhou University",
+    "10.1186/s12915-026-02684-7"
+   ],
+   [
+    "ClineHelpR",
+    "Land-snail hybrid zones",
+    "Molecular Ecology, 2024",
+    "Charles University, Leibniz Institute (Zoological Museum Hamburg)",
+    "10.1111/mec.17474"
+   ],
+   [
+    "ClineHelpR",
+    "Oak hybridization",
+    "Journal of Heredity, 2024",
+    "Missouri Botanical Garden, Field Museum, Morton Arboretum",
+    "10.1093/jhered/esae033"
+   ],
+   [
+    "ClineHelpR",
+    "Pine genomic clines",
+    "Plant Communications, 2023",
+    "Beijing Forestry University, Ume&aring; University",
+    "10.1016/j.xplc.2023.100574"
+   ],
+   [
+    "GeoGenIE",
+    "Assisted reproduction in wildlife (review)",
+    "International Journal of Molecular Sciences, 2026",
+    "Chulalongkorn University, Zoological Park Organization of Thailand",
+    "10.3390/ijms272110050"
+   ]
+  ]
+ }
+}
