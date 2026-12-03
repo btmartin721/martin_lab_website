@@ -3,23 +3,21 @@
 Run: python3 build.py <repo_dir>
 Output is plain HTML committed to the repo (no build step on Netlify).
 """
-import sys, pathlib, html
+import sys, pathlib, html, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://www.martin-lab.com"
 YEAR = "2026"
 
 NAV = [
-    ("index.html", "Home"),
     ("research.html", "Research"),
+    ("impact.html", "Impact"),
     ("software.html", "Software"),
     ("publications.html", "Publications"),
-    ("people.html", "People"),
-    ("news.html", "News"),
+    ("presentations.html", "Talks"),
     ("teaching.html", "Teaching"),
-    ("collaborators.html", "Collaborators"),
     ("education.html", "CV"),
-    ("presentations.html", "Talks & Posters"),
+    ("students.html", "Students"),
     ("contact.html", "Contact"),
 ]
 
@@ -35,7 +33,7 @@ DESC_DEFAULT = ("Martin Lab at Seton Hall University. Bradley T. Martin, Ph.D., 
 
 def page(fname, title, body, desc=DESC_DEFAULT, head_extra=""):
     nav = "\n".join(
-        f'                <li><a href="{href}"{" aria-current=\"page\"" if href == fname else ""}>{label}</a></li>'
+        f'                <li{" class=\"nav-students\"" if href == "students.html" else ""}><a href="{href}"{" aria-current=\"page\"" if href == fname else ""}>{label}</a></li>'
         for href, label in NAV)
     full_title = f"{title} | Martin Lab, Seton Hall University" if fname != "index.html" else \
         "Bradley T. Martin, Ph.D. | Martin Lab, Seton Hall University"
@@ -218,35 +216,40 @@ TALKS = [
 ]
 
 NEWS = [
-    dict(date="November 2026", title="Diego Ramirez presents new SNPio features at MACUB",
+    dict(date="Spring 2027", title="New course: AI for Biologists", audience="both",
+         img=None,
+         text="My new course, <em>AI for Biologists</em>, launches in Spring 2027. It is a hands-on introduction to machine "
+              "learning and AI for biological data, open to graduate students and undergraduate juniors and seniors. "
+              "<a href=\"teaching.html\">See all courses</a>."),
+    dict(date="November 2026", title="Diego Ramirez presents new SNPio features at MACUB", audience="student",
          img=("macub2026-ramirez.jpg", "Diego Ramirez holding his certificate of research presentation in front of his SNPio poster at MACUB 2026"),
          text="Diego presented his poster, <em>New SNPio Features for Estimating Linkage Disequilibrium and Effective "
               "Population Size</em>, at the 59th Annual Conference of the Metropolitan Association of College &amp; "
               "University Biologists (MACUB), hosted at Seton Hall University."),
-    dict(date="July 2026", title="SNPio is published in BMC Bioinformatics!",
+    dict(date="July 2026", title="SNPio is published in BMC Bioinformatics!", audience="both",
          img=None,
          text=f"Our paper describing SNPio, the lab's Python toolkit for population genomic data processing, is out in "
               f"<em>BMC Bioinformatics</em>. Huge congratulations to Seton Hall student co-authors Domenico Monaco and "
               f"Nadine Sharabi. <a href=\"https://doi.org/10.1186/s12859-026-06546-5\" {ext}>Read the paper</a>."),
-    dict(date="April 2026", title="Two poster prizes at the Petersheim Biosymposium!",
+    dict(date="April 2026", title="Two poster prizes at the Petersheim Biosymposium!", audience="student",
          img=("petersheim2026-team.jpg", "Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno with the SNPio poster at the 2026 Petersheim Biosymposium"),
          text="Overall, the Martin Lab took <strong>2nd and 3rd place</strong> in the Petersheim Biosymposium poster "
               "competition. Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno presented <em>SNPio: A Python API for Population Genomic SNP "
               "Analysis</em>. So proud of you all!"),
-    dict(date="2025", title="GeoGenIE is published in Bioinformatics Advances",
+    dict(date="2025", title="GeoGenIE is published in Bioinformatics Advances", audience="pro",
          img=None,
          text=f"GeoGenIE, our deep-learning tool for predicting the geographic origin of samples from genomic SNPs, is now "
               f"published in <em>Bioinformatics Advances</em>. <a href=\"https://doi.org/10.1093/bioadv/vbaf250\" {ext}>Read the paper</a> "
               f"or <a href=\"https://pypi.org/project/GeoGenIE/\" {ext}>pip install GeoGenIE</a>."),
-    dict(date="2025", title="Seton Hall research grant for AI in genomics",
+    dict(date="2025", title="Seton Hall research grant for AI in genomics", audience="pro",
          img=None,
          text="The lab received a Seton Hall University Research Council grant, <em>Harnessing AI for Genomic Data "
               "Analysis</em>, to support our AI software development."),
-    dict(date="April 2025", title="The lab's first student poster",
+    dict(date="April 2025", title="The lab's first student poster", audience="student",
          img=("petersheim2025-martin-monaco.jpg", "Dr. Bradley Martin and Domenico Monaco with the SNPio poster at the April 2025 Petersheim Biosymposium"),
          text="Domenico Monaco and Nadine Sharabi presented the lab's first student poster, <em>SNPio: A Python Package "
               "for Population Genomic Analysis</em>, at Seton Hall's Petersheim Biosymposium."),
-    dict(date="Fall 2024", title="The Martin Lab opens at Seton Hall University",
+    dict(date="Fall 2024", title="The Martin Lab opens at Seton Hall University", audience="pro",
          img=None,
          text="Dr. Martin joined the Department of Biological Sciences at Seton Hall University as Assistant Professor of "
               "Genomic Data Science &amp; Systems Biology, and the Martin Lab was born."),
@@ -268,6 +271,26 @@ COURSES = [
 ]
 
 
+IMPACT = json.loads((pathlib.Path(__file__).resolve().parent / "impact.json").read_text())
+TOOLS = {t["name"]: t for t in IMPACT["tools"]}
+CIT = IMPACT["citations"]
+
+def fmt(n):
+    return f"{n:,}"
+
+def total(key):
+    return sum(t[key] or 0 for t in IMPACT["tools"])
+
+def floor_to(n, step):
+    return fmt(n // step * step) + "+"
+
+PYPI_ALL, DOCKER_ALL, CONDA_ALL, RELEASES = total("pypi_all"), total("docker"), total("conda"), total("releases")
+PYPI_HEAD = floor_to(PYPI_ALL, 10000)      # e.g. 170,000+
+DOCKER_HEAD = floor_to(DOCKER_ALL, 500)    # e.g. 31,500+
+PRO_NEWS = [n for n in NEWS if n["audience"] in ("pro", "both")]
+STUDENT_NEWS = [n for n in NEWS if n["audience"] in ("student", "both") and n["date"] != "Spring 2027"]
+
+
 # ------------------------------------------------------------------ pages
 def grouped(rows):
     out, cur = [], None
@@ -282,25 +305,55 @@ def grouped(rows):
     out.append('            </ul>')
     return out
 
+def stat(num, lbl, src="", cls="", href=None):
+    src_html = f'<span class="src">{src}</span>' if src else ""
+    inner = f'<span class="num">{num}</span><span class="lbl">{lbl}</span>{src_html}'
+    if href:
+        return f'<a class="stat {cls}" href="{href}">{inner}</a>'
+    return f'<div class="stat {cls}">{inner}</div>'
+
+
+def news_card(n, h="h3"):
+    if n["img"]:
+        img = f'<img src="assets/images/lab/{n["img"][0]}" alt="{n["img"][1]}" loading="lazy">'
+        cls = "news-item"
+    else:
+        img, cls = "", "news-item no-photo"
+    return f"""          <article class="card {cls}">
+            {img}
+            <div>
+              <p class="news-date">{n['date']}</p>
+              <{h}>{n['title']}</{h}>
+              <p>{n['text']}</p>
+            </div>
+          </article>"""
+
+
 def build_index():
     news_items = "".join(
-        f'<li><span class="when">{n["date"]}</span><strong>{n["title"]}</strong></li>' for n in NEWS[:4])
+        f'<li><span class="when">{n["date"]}</span><strong>{n["title"]}</strong></li>' for n in PRO_NEWS[:4])
     sw = "".join(
         f'<a class="btn {c}" href="software.html#{s["name"].lower().replace(" ", "-")}">{s["name"]}</a>'
         for s, c in zip(SOFTWARE, ["pink", "cyan", "lime", "", "sky", "mint"]))
+    stats = "".join([
+        stat(PYPI_HEAD, "PyPI downloads", "all time, SNPio + PG-SUI + GeoGenIE", "pink", "impact.html"),
+        stat(DOCKER_HEAD, "Docker image pulls", "ClineHelpR, SNPio, PG-SUI", "", "impact.html"),
+        stat(fmt(CIT["total"]), "Citations", f"h-index {CIT['h_index']} (OpenAlex)", "lime", "impact.html#citations"),
+        stat(f"{IMPACT['countries_min']}+", "Countries", "where researchers cite our software", "violet", "impact.html#who"),
+    ])
     body = f"""        <div class="hero">
           <div class="wrap hero-grid">
             <div class="hero-photo">
-              <img src="assets/images/lab/bradley-martin-2025.jpg" alt="Portrait of Dr. Bradley T. Martin" width="768" height="1024">
+              <img src="assets/images/lab/bradley-martin-headshot.jpg" alt="Portrait of Dr. Bradley T. Martin" width="768" height="1024">
             </div>
             <div>
-              <span class="tag pink">Welcome to the Martin Lab</span>
+              <span class="tag pink">Genomic data science &middot; AI &middot; Open-source software</span>
               <h1>Bradley T. Martin, Ph.D.</h1>
               <p class="role">Assistant Professor of Genomic Data Science &amp; Systems Biology</p>
               <p class="org">Department of Biological Sciences &middot; Seton Hall University &middot; South Orange, NJ</p>
-              <p>The Martin Lab builds AI and machine-learning tools that help biologists get more out of genomic data,
-                 then uses them to answer questions about evolution, hybridization, and conservation. We write
-                 open-source software that real people can actually install and use.</p>
+              <p>I build AI and machine-learning software that turns large, messy genomic datasets into answers for
+                 conservation, wildlife management, and evolutionary biology. Software I've built or co-developed has been
+                 downloaded more than {PYPI_HEAD.rstrip("+")} times and is cited by researchers in {IMPACT['countries_min']}+ countries.</p>
               <div class="btn-row">
                 <a class="btn" href="{CV_PDF}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download CV</a>
                 <a class="btn cyan" href="mailto:{EMAIL}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me</a>
@@ -312,8 +365,35 @@ def build_index():
         </div>
 
         <div class="wrap">
+          <section aria-label="Impact at a glance">
+            <div class="stats">{stats}</div>
+            <p class="note">Numbers as of {IMPACT['as_of']}. <a href="impact.html">See the full impact breakdown</a>.</p>
+          </section>
+
+          <section aria-labelledby="bring">
+            <h2 id="bring">What I Bring</h2>
+            <div class="grid grid-3">
+              <div class="card accent-pink">
+                <h3>AI for genomic data</h3>
+                <p>Machine- and deep-learning methods for some of the hardest steps in population genomics: filling in missing
+                   genotypes, predicting where a sample came from, and delimiting species objectively.</p>
+              </div>
+              <div class="card accent-cyan">
+                <h3>Research software people use</h3>
+                <p>Documented, versioned, and packaged for PyPI, conda, and Docker. SNPio alone has shipped
+                   {TOOLS['SNPio']['releases']} releases since {TOOLS['SNPio']['first_release']}, and my tools have
+                   {fmt(RELEASES)} releases in all.</p>
+              </div>
+              <div class="card accent-lime">
+                <h3>Academic and industry experience</h3>
+                <p>More than 12 years of genomic data analysis, including algorithm development for clinical Oxford Nanopore
+                   sequencing as a Senior Bioinformatics Analyst at Asuragen (Bio-Techne).</p>
+              </div>
+            </div>
+          </section>
+
           <section class="grid grid-2" aria-label="About">
-            <div class="card accent-pink">
+            <div class="card accent-violet">
               <h2>About Me</h2>
               <p>I'm a computational biologist who started out chasing box turtles. I earned my B.S. and M.S. in Biology at
                  the University of Texas at Tyler, studying the phylogeography of North American box turtles, and my Ph.D.
@@ -327,37 +407,47 @@ def build_index():
                  <a href="software.html#snpio">SNPio</a>, <a href="software.html#geogenie">GeoGenIE</a>,
                  <a href="software.html#pg-sui">PG-SUI</a>, and <a href="software.html#super-deli">Super Deli</a>,
                  and I teach Biostatistics, Genetics, Human Genetics, and AI for Biologists.</p>
-              <p><strong>Prospective students:</strong> I'm recruiting motivated graduate and undergraduate researchers.
-                 No prior coding experience required, just curiosity. <a href="contact.html">Get in touch!</a></p>
             </div>
-            <div class="card accent-cyan">
-              <h2>Fun Facts</h2>
+            <div class="card accent-orange">
+              <h2>Work With Me</h2>
+              <p>I'm open to research collaborations, joint grant proposals, invited talks and workshops, and partnerships
+                 with agencies, museums, and other groups that need population genomic analysis or machine learning.</p>
               <ul class="facts">
-                <li><span class="icon" style="background:var(--lime)"><i class="fa-solid fa-football" aria-hidden="true"></i></span>
-                    <span>I'm an avid fantasy football player, currently in <strong>13 dynasty leagues</strong> (yes, thirteen).</span></li>
-                <li><span class="icon" style="background:var(--sky)"><i class="fa-solid fa-baseball" aria-hidden="true"></i></span>
-                    <span>I play fantasy baseball too.</span></li>
-                <li><span class="icon" style="background:#FFB3DF"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
-                    <span>Lifelong Star Trek fan. <em>Deep Space Nine</em> and <em>The Next Generation</em> are the best Treks. Engage!</span></li>
-                <li><span class="icon" style="background:var(--butter)"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-                    <span>I've written my own fantasy football tools, like a dynasty trade calculator and a kicker draft-pick tracker.</span></li>
-                <li><span class="icon" style="background:#8FF0CE"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-                    <span>My first research love was box turtles, and they still show up in my work.</span></li>
+                <li><span class="icon" style="background:var(--sky)"><i class="fa-solid fa-dna" aria-hidden="true"></i></span>
+                    <span>Population genomics, phylogenomics, hybridization, and conservation genetics</span></li>
+                <li><span class="icon" style="background:var(--lime)"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                    <span>Machine learning and deep learning for genotype data</span></li>
+                <li><span class="icon" style="background:#FFB3DF"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                    <span>Research software design, packaging, and documentation</span></li>
               </ul>
+              <div class="btn-row small">
+                <a class="btn pink" href="contact.html">Get in touch</a>
+                <a class="btn cyan" href="research.html#collaborators">Current collaborators</a>
+              </div>
             </div>
           </section>
 
           <section class="grid grid-2" aria-label="Highlights">
             <div class="card accent-lime">
-              <h2>Lab News</h2>
+              <h2>Latest News</h2>
               <ul class="timeline">{news_items}</ul>
               <a class="btn pink" href="news.html">More Martin Lab news</a>
             </div>
-            <div class="card accent-violet">
+            <div class="card accent-cyan">
               <h2>Our Software</h2>
               <p>Open-source tools for population genomics, machine learning, and hybrid zone analysis.</p>
               <div class="btn-row small">{sw}</div>
+              <p class="note" style="margin-top:1rem"><a href="impact.html">Who uses our software?</a></p>
             </div>
+          </section>
+
+          <section class="callout" aria-labelledby="prospective">
+            <div>
+              <h2 id="prospective">Prospective Students</h2>
+              <p>Thinking about an M.S., a Ph.D., or undergraduate research? See why students join the Martin Lab, who's in
+                 the lab, and how to apply.</p>
+            </div>
+            <a class="btn pink" href="students.html">Visit the Students page</a>
           </section>
         </div>"""
     head = f"""    <script type="application/ld+json">
@@ -370,6 +460,7 @@ def build_index():
         "affiliation": {{"@type": "CollegeOrUniversity", "name": "Seton Hall University"}},
         "url": "{SITE}",
         "email": "mailto:{EMAIL}",
+        "image": "{SITE}/assets/images/lab/bradley-martin-headshot.jpg",
         "sameAs": ["{GITHUB}", "https://scholar.google.com/citations?user=0IVAuBoAAAAJ", "https://www.linkedin.com/in/bradleytmartin/"]
     }}
     </script>
@@ -386,6 +477,15 @@ def build_software():
                 '<div class="logo" style="display:grid;place-items:center;background:var(--mint)"><i class="fa-solid fa-scissors fa-3x" style="color:#1E1233" aria-hidden="true"></i></div>')
         tags = "".join(f'<span class="tag {c}">{t}</span>' for t, c in zip(s["tags"], ["cyan", "lime", "pink"]))
         links = "".join(f'<a class="btn {c}" href="{u}" {ext}>{l}</a>' for (l, u), c in zip(s["links"], ["", "cyan", "lime"]))
+        t = TOOLS.get(s["name"])
+        bits = []
+        if t:
+            if t["pypi_all"]: bits.append(f"<strong>{fmt(t['pypi_all'])}</strong> PyPI downloads")
+            if t["docker"]: bits.append(f"<strong>{fmt(t['docker'])}</strong> Docker pulls")
+            if t["releases"] and t["releases"] > 5: bits.append(f"<strong>{t['releases']}</strong> releases")
+            c = CIT["software_papers"].get(s["name"])
+            if c and c >= 10: bits.append(f"cited <strong>{c}</strong> times")
+        stats_line = (f'<p class="tool-stats">{" &middot; ".join(bits)} &middot; <a href="impact.html">Impact</a></p>' if bits else "")
         cards.append(f"""          <article class="card accent-{s['accent']}" id="{sid}">
             <div class="item">
               {logo}
@@ -393,6 +493,7 @@ def build_software():
                 <h2>{s['name']}</h2>
                 <p><strong>{s['tagline']}</strong></p>
                 <div>{tags}</div>
+                {stats_line}
                 <p>{s['text']}</p>
                 <div class="btn-row small">{links}</div>
               </div>
@@ -439,23 +540,152 @@ def build_presentations():
     page("presentations.html", "Talks & Posters", body)
 
 
-def build_people():
-    body = banner("People", "The Martin Lab is a mix of graduate and undergraduate researchers who like biology, code, or (ideally) both.") + f"""
+SHU_MS = "https://www.shu.edu/academics/ms-molecular-bioscience.html"
+SHU_PHD = "https://www.shu.edu/academics/phd-molecular-bioscience.html"
+SHU_DUAL = "https://www.shu.edu/academics/bs-major-biology-ms-molecular-bioscience.html"
+SHU_APPLY = "https://www.shu.edu/graduate-affairs/apply.html"
+SHU_TOWN = "https://www.shu.edu/visit/south-orange.html"
+
+UNDERGRADS = ["Alexander Gori", "Charli Higgins", "Falisha Johnson", "Zeniah Karim", "Ryan Korah", "Adriano P. La Bruno",
+              "Matthew McAuliffe", "Abdullh Mohamed", "Domenico Monaco", "John-David Otalora", "Diego Ramirez",
+              "Nadine Sharabi", "Aaron Tholborn", "Ayush Varma"]
+
+
+def build_students():
+    ugrads = "\n".join(f"                <li>{n}</li>" for n in UNDERGRADS)
+    wins = "\n".join(news_card(n) for n in STUDENT_NEWS)
+    courses = "".join(f'<li>{c["name"]}</li>' for c in COURSES)
+    body = banner("Students", "Join the Martin Lab and learn to turn genomic data into discoveries with machine learning, code, "
+                  "and real research questions. Here is why students join, what you'll do, and how to apply.") + f"""
         <div class="wrap">
-          <section class="card accent-pink" aria-labelledby="pi">
-            <div class="pi-card">
-              <img src="assets/images/lab/bradley-martin-2025.jpg" alt="Portrait of Dr. Bradley T. Martin" loading="lazy">
-              <div>
-                <span class="tag pink">Principal Investigator</span>
-                <h2 id="pi">Bradley T. Martin, Ph.D.</h2>
-                <p class="role" style="font-weight:700">Assistant Professor of Genomic Data Science &amp; Systems Biology</p>
-                <p>Bradley develops AI and machine-learning frameworks and user-friendly software for genomics, with a focus on
-                   conservation, evolutionary, and ecological questions. Before Seton Hall he was a postdoc at the University
-                   of Arkansas and a Senior Bioinformatics Analyst at Asuragen (Bio-Techne).</p>
-                <div class="btn-row small">
-                  <a class="btn" href="{CV_PDF}">CV (PDF)</a>
-                  <a class="btn cyan" href="mailto:{EMAIL}">Email</a>
-                  <a class="btn lime" href="{GITHUB}" {ext}>GitHub</a>
+          <div class="btn-row" style="margin-top:0;margin-bottom:1.6rem">
+            <a class="btn pink" href="#apply"><i class="fa-solid fa-list-check" aria-hidden="true"></i> How to join</a>
+            <a class="btn cyan" href="#lab">Meet the lab</a>
+            <a class="btn lime" href="mailto:{EMAIL}?subject=Joining%20the%20Martin%20Lab"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me</a>
+          </div>
+
+          <section aria-labelledby="why">
+            <h2 id="why">Why Train in the Martin Lab</h2>
+            <div class="grid grid-3x">
+              <div class="card accent-pink">
+                <h3>Skills that travel</h3>
+                <p>Python, machine learning, Unix and high-performance computing, Git, and reproducible workflows. That's the
+                   toolkit behind modern biology, biotech, and data science jobs, and you'll use it every week.</p>
+              </div>
+              <div class="card accent-cyan">
+                <h3>Your code gets used</h3>
+                <p>Students add real features to software that has been downloaded more than {PYPI_HEAD.rstrip("+")} times.
+                   Right now, students are adding linkage disequilibrium and effective population size estimators to SNPio.
+                   <a href="impact.html">See who uses it</a>.</p>
+              </div>
+              <div class="card accent-lime">
+                <h3>Publish as a student</h3>
+                <p>Undergraduates Domenico Monaco and Nadine Sharabi are co-authors on our SNPio paper in
+                   <em>BMC Bioinformatics</em> (2026). I want your work to end up in print with your name on it.</p>
+              </div>
+              <div class="card accent-orange">
+                <h3>Present, and win</h3>
+                <p>Lab members present at Seton Hall's Petersheim Biosymposium and at regional meetings like MACUB. In 2026 the
+                   lab took 2nd and 3rd place overall in the Petersheim poster competition.</p>
+              </div>
+              <div class="card accent-violet">
+                <h3>A mentor who has worked in industry</h3>
+                <p>Before Seton Hall I was a Senior Bioinformatics Analyst at Asuragen (Bio-Techne). I can help you prepare for
+                   an academic career, an industry career, or both.</p>
+              </div>
+              <div class="card accent-mint">
+                <h3>No coding experience required</h3>
+                <p>I'll teach you from the ground up. Curiosity and persistence matter far more than what you already know.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card accent-cyan" aria-labelledby="shu">
+            <h2 id="shu">Why Seton Hall</h2>
+            <ul class="facts">
+              <li><span class="icon" style="background:var(--lime)"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                  <span><strong>Graduate degrees:</strong> the <a href="{SHU_MS}" {ext}>M.S. in Molecular Bioscience</a>, with a
+                  research-thesis option, and the <a href="{SHU_PHD}" {ext}>Ph.D. in Molecular Bioscience</a>. Both are
+                  STEM-designated. Seton Hall undergraduates can also earn a B.S. in Biology and the M.S. in five years through the
+                  <a href="{SHU_DUAL}" {ext}>3+2 dual degree</a>.</span></li>
+              <li><span class="icon" style="background:var(--sky)"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
+                  <span><strong>Funding:</strong> teaching and research assistantships, which include tuition benefits and a stipend,
+                  are available on a competitive basis. For the M.S., teaching assistantships go to full-time students doing a
+                  research thesis.</span></li>
+              <li><span class="icon" style="background:#FFB3DF"><i class="fa-solid fa-train-subway" aria-hidden="true"></i></span>
+                  <span><strong>Location:</strong> campus is <a href="{SHU_TOWN}" {ext}>14 miles from New York City</a>, and the
+                  South Orange train station, a short walk away, has direct NJ Transit service to Penn Station.</span></li>
+              <li><span class="icon" style="background:var(--butter)"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
+                  <span><strong>Industry nearby:</strong> New Jersey's pharmaceutical and biotech corridor is next door. Seton Hall
+                  lists Bristol Myers Squibb, Merck, Pfizer, and Hackensack Meridian Health among the employers of its
+                  graduates.</span></li>
+              <li><span class="icon" style="background:#8FF0CE"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                  <span><strong>Small and personal:</strong> the department reports a 6:1 student-to-faculty ratio, so you'll work
+                  directly with faculty, not around them.</span></li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="projects">
+            <h2 id="projects">Projects You Could Work On</h2>
+            <div class="grid grid-2x">
+              <div class="card accent-pink"><h3>Extend SNPio</h3><p>Add new population genomic estimators and analyses to a
+                published Python toolkit, from linkage disequilibrium to effective population size.</p></div>
+              <div class="card accent-lime"><h3>Deep learning for missing data</h3><p>Help build and benchmark PG-SUI's neural
+                networks for imputing missing genotypes.</p></div>
+              <div class="card accent-cyan"><h3>Where did this sample come from?</h3><p>Apply and improve GeoGenIE's
+                geographic-provenance models for wildlife forensics and conservation.</p></div>
+              <div class="card accent-orange"><h3>Machine-learning species delimitation</h3><p>Help develop Super Deli, our
+                upcoming tool for objective, reproducible species and population boundaries.</p></div>
+            </div>
+            <p class="note" style="margin-top:1rem">Have your own question in genomics, evolution, or conservation? Bring it, and we'll design a project around it.</p>
+          </section>
+
+          <section class="grid grid-2" id="apply" aria-label="How to join">
+            <div class="card accent-violet">
+              <h2>How to Join: Graduate Students</h2>
+              <ol class="steps">
+                <li><span><strong>Email me</strong> at <a href="mailto:{EMAIL}?subject=Prospective%20graduate%20student">{EMAIL}</a>
+                    with your CV and a few sentences about what interests you.</span></li>
+                <li><span><strong>Let's talk.</strong> We'll set up a video call about possible projects and whether the lab is a
+                    good fit for you.</span></li>
+                <li><span><strong>Apply to Seton Hall</strong> through <a href="{SHU_APPLY}" {ext}>Graduate Affairs</a>.
+                    Priority deadlines are March 15 for fall and September 15 for spring, and applying by then also counts for
+                    assistantship consideration. Check the <a href="{SHU_MS}" {ext}>M.S.</a> and <a href="{SHU_PHD}" {ext}>Ph.D.</a>
+                    pages for current requirements.</span></li>
+              </ol>
+            </div>
+            <div class="card accent-lime">
+              <h2>How to Join: Undergraduates</h2>
+              <ol class="steps">
+                <li><span><strong>Email me</strong> with your year, your major, and what you'd like to learn.</span></li>
+                <li><span><strong>Meet with me</strong> to talk about current projects and how many hours you can commit.</span></li>
+                <li><span><strong>Start learning.</strong> New members get hands-on training in Python and genomic data before
+                    taking on their own project.</span></li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="lab" aria-labelledby="mentor">
+            <h2 id="mentor">Meet Your Mentor</h2>
+            <div class="card accent-pink">
+              <div class="pi-card">
+                <img src="assets/images/lab/bradley-martin-headshot.jpg" alt="Portrait of Dr. Bradley T. Martin" loading="lazy">
+                <div>
+                  <span class="tag pink">Principal Investigator</span>
+                  <h3>Bradley T. Martin, Ph.D.</h3>
+                  <p>I'm a computational biologist who started out chasing box turtles and fell in love with coding along the way.
+                     My mentoring is hands-on: we set clear goals together, and you get real ownership of your project.
+                     <a href="index.html">More about me</a>.</p>
+                  <ul class="facts">
+                    <li><span class="icon" style="background:var(--lime)"><i class="fa-solid fa-football" aria-hidden="true"></i></span>
+                        <span>I'm an avid fantasy football player, currently in <strong>13 dynasty leagues</strong> (yes, thirteen), and I play fantasy baseball too.</span></li>
+                    <li><span class="icon" style="background:#FFB3DF"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
+                        <span>Lifelong Star Trek fan. <em>Deep Space Nine</em> and <em>The Next Generation</em> are the best Treks. Engage!</span></li>
+                    <li><span class="icon" style="background:var(--butter)"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                        <span>I've written my own fantasy football tools, like a dynasty trade calculator and a kicker draft-pick tracker.</span></li>
+                    <li><span class="icon" style="background:#8FF0CE"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                        <span>My first research love was box turtles, and they still show up in my work.</span></li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -474,23 +704,10 @@ def build_people():
             <h2 id="ugrads">Undergraduate Student Researchers</h2>
             <div class="card accent-lime">
               <ul class="name-list name-cols">
-                <li>Alexander Gori</li>
-                <li>Charli Higgins</li>
-                <li>Falisha Johnson</li>
-                <li>Zeniah Karim</li>
-                <li>Ryan Korah</li>
-                <li>Adriano P. La Bruno</li>
-                <li>Matthew McAuliffe</li>
-                <li>Abdullh Mohamed</li>
-                <li>Domenico Monaco</li>
-                <li>John-David Otalora</li>
-                <li>Diego Ramirez</li>
-                <li>Nadine Sharabi</li>
-                <li>Aaron Tholborn</li>
-                <li>Ayush Varma</li>
+{ugrads}
               </ul>
             </div>
-            <div class="grid grid-3" style="margin-top:1.8rem">
+            <div class="grid grid-3x" style="margin-top:1.8rem">
               <div class="card accent-mint person">
                 <img src="assets/images/lab/petersheim2026-team.jpg" alt="Domenico Monaco, Nadine Sharabi, and Adriano P. La Bruno at the 2026 Petersheim Biosymposium" loading="lazy">
                 <h3>Adriano P. La Bruno</h3>
@@ -524,35 +741,13 @@ def build_people():
             </div>
           </section>
 
-          <section class="card accent-lime" aria-labelledby="join">
-            <h2 id="join">Join the Lab!</h2>
-            <p>I'm recruiting graduate (M.S. and Ph.D.) and undergraduate students interested in genomics, evolution, machine learning,
-               or software development. You don't need to know how to code yet. If you're curious and motivated, send me an
-               email with a little about yourself and what excites you.</p>
-            <a class="btn pink" href="contact.html">Contact me</a>
-          </section>
-        </div>"""
-    page("people.html", "People", body)
-
-
-def build_news():
-    items = []
-    for n in NEWS:
-        if n["img"]:
-            img = f'<img src="assets/images/lab/{n["img"][0]}" alt="{n["img"][1]}" loading="lazy">'
-            cls = "news-item"
-        else:
-            img, cls = "", "news-item no-photo"
-        items.append(f"""          <article class="card {cls}">
-            {img}
-            <div>
-              <p class="news-date">{n['date']}</p>
-              <h2>{n['title']}</h2>
-              <p>{n['text']}</p>
+          <section aria-labelledby="wins">
+            <h2 id="wins">Student Wins</h2>
+            <div class="news-list">
+{wins}
             </div>
-          </article>""")
-    body = banner("News &amp; Wins", "Papers, posters, prizes, and other good things happening in the Martin Lab.") + \
-        '\n        <div class="wrap news-list">\n' + "\n".join(items) + """
+          </section>
+
           <section aria-labelledby="gallery">
             <h2 id="gallery">Photo Gallery</h2>
             <div class="gallery">
@@ -562,8 +757,171 @@ def build_news():
               <figure><img src="assets/images/lab/mcauliffe-lab.jpg" alt="Matthew McAuliffe working in the lab" loading="lazy" style="object-position:center 30%"><figcaption>Matthew hard at work in the lab</figcaption></figure>
             </div>
           </section>
+
+          <section class="grid grid-2" aria-label="Courses and questions">
+            <div class="card accent-orange">
+              <h2>Courses I Teach</h2>
+              <ul class="chips">{courses}</ul>
+              <p style="margin-top:1rem">My new course, <em>AI for Biologists</em>, starts in Spring 2027 and is open to graduate
+                 students and undergraduate juniors and seniors. <a href="teaching.html">See course details</a>.</p>
+            </div>
+            <div class="card accent-cyan faq">
+              <h2>Common Questions</h2>
+              <details><summary>Do I need to know how to code?</summary>
+                <p>No. You don't need any programming experience to start, just curiosity. I'll teach you.</p></details>
+              <details><summary>Is the lab computational or wet lab?</summary>
+                <p>Computational. We work with genomic data and build software, often alongside collaborators who collect the
+                   samples and generate the data.</p></details>
+              <details><summary>Do you take undergraduates?</summary>
+                <p>Yes. Fourteen undergraduates did research in the lab in 2026.</p></details>
+              <details><summary>Is funding available for graduate students?</summary>
+                <p>Seton Hall offers teaching and research assistantships with tuition benefits and a stipend on a competitive
+                   basis. Email me and we can talk about options for your situation.</p></details>
+            </div>
+          </section>
+
+          <section class="callout" aria-labelledby="cta">
+            <div>
+              <h2 id="cta">Ready to Talk?</h2>
+              <p>Send me an email with a little about yourself and what excites you. I'd love to hear from you.</p>
+            </div>
+            <a class="btn pink" href="mailto:{EMAIL}?subject=Joining%20the%20Martin%20Lab">Email Dr. Martin</a>
+          </section>
         </div>"""
-    page("news.html", "News & Wins", body)
+    page("students.html", "Students", body,
+         desc="Prospective and current students in the Martin Lab at Seton Hall University: why join, projects, how to apply for the M.S. or Ph.D., lab members, and student wins.")
+
+
+def build_impact():
+    dash = '<span class="muted">&ndash;</span>'
+    def cell(v):
+        return fmt(v) if v else dash
+    rows = []
+    for t in IMPACT["tools"]:
+        gh = (f"&#9733; {t['stars']} &middot; {t['forks']} fork{'s' if t['forks'] != 1 else ''}"
+              if t["stars"] is not None else dash)
+        cites = CIT["software_papers"].get(t["name"])
+        if t["name"] == "SNPio":
+            cite_cell = '<span class="muted">new (2026)</span>'
+        elif t["name"] == "PG-SUI":
+            cite_cell = '<span class="muted">in prep.</span>'
+        else:
+            cite_cell = fmt(cites) if cites else dash
+        name = f'<a href="software.html#{t["anchor"]}"><strong>{t["name"]}</strong></a>'
+        if t["name"] == "FRAGMATIC":
+            name += ' <span class="muted">(co-developed)</span>'
+        rows.append(f"""                <tr><td>{name}</td><td>{cell(t['pypi_all'])}</td><td>{cell(t['pypi_30d'])}</td>"""
+                    f"""<td>{cell(t['docker'])}</td><td>{cell(t['conda'])}</td><td>{gh}</td><td>{cell(t['releases'])}</td><td>{cite_cell}</td></tr>""")
+    rows = "\n".join(rows)
+    tot30 = total("pypi_30d")
+    maxc = max(CIT["by_year"].values())
+    bars = "".join(
+        f'<div class="bar-row"><span class="yr">{y}</span><div class="bar-track"><div class="bar" style="width:{v / maxc * 100:.1f}%"></div></div><span class="val">{v}</span></div>'
+        for y, v in CIT["by_year"].items())
+    top = "".join(
+        f'<li><span class="title">{t}</span><br><em>{venue}</em> &middot; <strong>{n} citations</strong> &middot; '
+        f'<a href="https://doi.org/{doi}" {ext}>DOI</a></li>'
+        for t, venue, doi, n in CIT["top_papers"])
+    nb = IMPACT["notable"]
+    chips = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
+    examples = "\n".join(
+        f"""                <tr><td><strong>{tool}</strong></td><td>{topic}</td><td><em>{venue}</em></td><td>{inst}</td><td><a href="https://doi.org/{doi}" {ext}>DOI</a></td></tr>"""
+        for tool, topic, venue, inst, doi in nb["examples"])
+    stats = "".join([
+        stat(PYPI_HEAD, "PyPI downloads", "all time", "pink"),
+        stat(DOCKER_HEAD, "Docker image pulls", "all time", ""),
+        stat(fmt(tot30), "PyPI downloads, last 30 days", "excluding mirrors", "orange"),
+        stat(fmt(CIT["total"]), "Citations", f"h-index {CIT['h_index']}, i10-index {CIT['i10_index']}", "lime"),
+        stat(fmt(RELEASES), "Software releases", "on PyPI", "mint"),
+        stat(f"{IMPACT['countries_min']}+", "Countries", "where researchers cite our software", "violet"),
+    ])
+    body = banner("Impact", "Who uses the Martin Lab's open-source software and research, and how much. "
+                  "Everything here is free and open source, so these numbers come from public download and citation records.") + f"""
+        <div class="wrap">
+          <section aria-label="Headline numbers">
+            <div class="stats six">{stats}</div>
+          </section>
+
+          <section aria-labelledby="usage">
+            <h2 id="usage">Software Usage</h2>
+            <p class="section-intro">Downloads, container pulls, and GitHub activity for each tool. Our Python packages install
+               with <code>pip</code> or <code>conda</code>, and Docker images let people run the tools without installing anything.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="note" style="caption-side:bottom;text-align:left;padding:.6rem .85rem">Numbers as of {IMPACT['as_of']}.</caption>
+                <thead><tr><th scope="col">Tool</th><th scope="col">PyPI, all time</th><th scope="col">PyPI, last 30 days</th><th scope="col">Docker pulls</th><th scope="col">conda</th><th scope="col">GitHub</th><th scope="col">Releases</th><th scope="col">Paper citations</th></tr></thead>
+                <tbody>
+{rows}
+                </tbody>
+                <tfoot><tr><td>Total</td><td>{fmt(PYPI_ALL)}</td><td>{fmt(tot30)}</td><td>{fmt(DOCKER_ALL)}</td><td>{fmt(CONDA_ALL)}</td><td></td><td>{fmt(RELEASES)}</td><td></td></tr></tfoot>
+              </table>
+            </div>
+          </section>
+
+          <section class="grid grid-2" id="citations" aria-label="Citations">
+            <div class="card accent-pink">
+              <h2>Citations per Year</h2>
+              <p>{fmt(CIT['total'])} citations across {CIT['works']} indexed works (h-index {CIT['h_index']}), according to
+                 OpenAlex. Google Scholar usually counts more, so see my <a href="{SCHOLAR}" {ext}>Scholar profile</a> for its numbers.</p>
+              <div class="bars" role="img" aria-label="Bar chart of citations per year, 2013 to 2026">{bars}</div>
+            </div>
+            <div class="card accent-cyan">
+              <h2>Most-Cited Papers</h2>
+              <ul class="pub-list">{top}</ul>
+            </div>
+          </section>
+
+          <section class="card accent-lime" id="who" aria-labelledby="who-h">
+            <h2 id="who-h">Who Builds on Our Work</h2>
+            <p>Researchers at these organizations have cited ClineHelpR, FRAGMATIC, or GeoGenIE in peer-reviewed papers,
+               across at least {IMPACT['countries_min']} countries on four continents.</p>
+            <h3>Government agencies, museums &amp; botanical gardens</h3>
+            <ul class="chips">{chips(nb['agencies'])}</ul>
+            <h3 style="margin-top:1.2rem">Universities &amp; research institutes</h3>
+            <ul class="chips">{chips(nb['universities'])}</ul>
+            <h3 style="margin-top:1.2rem">Journals publishing work that cites our software</h3>
+            <ul class="chips">{chips(nb['journals'])}</ul>
+          </section>
+
+          <section aria-labelledby="examples">
+            <h2 id="examples">Recent Examples</h2>
+            <div class="table-wrap">
+              <table class="data-table text-cols">
+                <thead><tr><th scope="col">Tool</th><th scope="col">Study</th><th scope="col">Journal</th><th scope="col">Institutions</th><th scope="col">Link</th></tr></thead>
+                <tbody>
+{examples}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="grid grid-2" aria-label="Documentation and sources">
+            <div class="card accent-violet">
+              <h2>Documentation &amp; Support</h2>
+              <p>Every release is versioned on PyPI, and the larger packages have full documentation with tutorials and API references.</p>
+              <div class="btn-row small">
+                <a class="btn" href="https://snpio.readthedocs.io/" {ext}>SNPio docs</a>
+                <a class="btn cyan" href="https://pg-sui.readthedocs.io/" {ext}>PG-SUI docs</a>
+                <a class="btn lime" href="{GITHUB}" {ext}>GitHub</a>
+              </div>
+            </div>
+            <div class="card accent-mint">
+              <h2>Where These Numbers Come From</h2>
+              <p class="note">{IMPACT['sources_note']} A citation means a paper referenced our work; it does not always mean the
+                 authors ran the software. Updated {IMPACT['as_of']}.</p>
+            </div>
+          </section>
+        </div>"""
+    page("impact.html", "Impact", body,
+         desc="Usage and impact of the Martin Lab's open-source genomics software: downloads, container pulls, citations, and the organizations that build on it.")
+
+
+def build_news():
+    items = "\n".join(news_card(n, "h2") for n in PRO_NEWS)
+    body = banner("News", "Papers, software, grants, and courses from the Martin Lab. Student posters and prizes are on the "
+                  "<a href=\"students.html#wins\">Students page</a>.") + \
+        '\n        <div class="wrap news-list">\n' + items + "\n        </div>"
+    page("news.html", "News", body)
 
 
 def build_teaching():
@@ -590,33 +948,6 @@ def build_teaching():
           </section>
         </div>"""
     page("teaching.html", "Teaching", body)
-
-
-def build_collaborators():
-    body = banner("Collaborators", "Science is a team sport. These are some of the people I'm lucky to work with.") + f"""
-        <div class="wrap">
-          <article class="card accent-cyan">
-            <div class="item">
-              <div class="logo" style="display:grid;place-items:center;background:var(--sky)"><i class="fa-solid fa-dna fa-3x" style="color:#1E1233" aria-hidden="true"></i></div>
-              <div>
-                <h2>Tyler K. Chafin, Ph.D.</h2>
-                <p>Tyler is my longest-running collaborator and co-developer on SNPio, GeoGenIE, PG-SUI, Super Deli, ClineHelpR,
-                   and FRAGMATIC. We've worked together since graduate school at the University of Arkansas on population genomics,
-                   phylogenomics, hybridization, and bioinformatics software.</p>
-                <div class="btn-row small">
-                  <a class="btn lime" href="https://github.com/tkchafin" {ext}><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-                  <a class="btn sky" href="https://scholar.google.com/citations?user=hWExMjwAAAAJ&amp;hl=en" {ext}><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <section class="card accent-pink">
-            <h2>Want to collaborate?</h2>
-            <p>I'm always happy to talk about projects involving population genomics, machine learning, or new software.
-               <a href="contact.html">Reach out!</a></p>
-          </section>
-        </div>"""
-    page("collaborators.html", "Collaborators", body)
 
 
 def build_cv():
@@ -661,7 +992,7 @@ def build_cv():
 
 
 def build_contact():
-    body = banner("Contact", "Questions about my research, software, courses, or joining the lab? I'd love to hear from you.") + f"""
+    body = banner("Contact", "Questions about my research, software, or a collaboration? I'd love to hear from you. Prospective students, the <a href=\"students.html#apply\">Students page</a> explains how to join the lab.") + f"""
         <div class="wrap grid grid-2">
           <section class="card accent-cyan">
             <h2>Get in Touch</h2>
@@ -729,12 +1060,36 @@ def build_research():
               </div>
             </div>
           </article>""" for logo, a, t, txt in blocks)
+    collab = f"""
+          <section id="collaborators" aria-labelledby="collab-h" style="margin-top:2.4rem">
+            <h2 id="collab-h">Collaborators</h2>
+            <article class="card accent-cyan">
+              <div class="item">
+                <div class="logo" style="display:grid;place-items:center;background:var(--sky)"><i class="fa-solid fa-dna fa-3x" style="color:#1E1233" aria-hidden="true"></i></div>
+                <div>
+                  <h3>Tyler K. Chafin, Ph.D.</h3>
+                  <p>Tyler is my longest-running collaborator and co-developer on SNPio, GeoGenIE, PG-SUI, Super Deli, ClineHelpR,
+                     and FRAGMATIC. We've worked together since graduate school at the University of Arkansas on population genomics,
+                     phylogenomics, hybridization, and bioinformatics software.</p>
+                  <div class="btn-row small">
+                    <a class="btn lime" href="https://github.com/tkchafin" {ext}><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                    <a class="btn sky" href="https://scholar.google.com/citations?user=hWExMjwAAAAJ&amp;hl=en" {ext}><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <section class="card accent-pink">
+              <h3>Want to collaborate?</h3>
+              <p>I'm always happy to talk about projects involving population genomics, machine learning, or new software.
+                 <a href="contact.html">Reach out!</a></p>
+            </section>
+          </section>"""
     body = banner("Research", "We use AI and machine learning to study evolution, biodiversity, and conservation, and we turn those methods into open-source software anyone can use.") + \
-        '\n        <div class="wrap">' + cards + '\n          <p style="margin-top:2rem"><a class="btn pink" href="software.html">Explore our software</a> <a class="btn cyan" href="publications.html">Read our papers</a></p>\n        </div>'
+        '\n        <div class="wrap">' + cards + '\n          <p style="margin-top:2rem"><a class="btn pink" href="software.html">Explore our software</a> <a class="btn cyan" href="impact.html">See the impact</a> <a class="btn lime" href="publications.html">Read our papers</a></p>' + collab + '\n        </div>'
     page("research.html", "Research", body)
 
 
-for f in [build_index, build_research, build_software, build_publications, build_presentations, build_people,
-          build_news, build_teaching, build_collaborators, build_cv, build_contact]:
+for f in [build_index, build_research, build_impact, build_software, build_publications, build_presentations,
+          build_students, build_news, build_teaching, build_cv, build_contact]:
     f()
 print("ok")

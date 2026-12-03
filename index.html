@@ -30,6 +30,7 @@
         "affiliation": {"@type": "CollegeOrUniversity", "name": "Seton Hall University"},
         "url": "https://www.martin-lab.com",
         "email": "mailto:bradley.martin@shu.edu",
+        "image": "https://www.martin-lab.com/assets/images/lab/bradley-martin-headshot.jpg",
         "sameAs": ["https://github.com/btmartin721", "https://scholar.google.com/citations?user=0IVAuBoAAAAJ", "https://www.linkedin.com/in/bradleytmartin/"]
     }
     </script>
@@ -42,16 +43,14 @@
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
             <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
-                <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="research.html">Research</a></li>
+                <li><a href="impact.html">Impact</a></li>
                 <li><a href="software.html">Software</a></li>
                 <li><a href="publications.html">Publications</a></li>
-                <li><a href="people.html">People</a></li>
-                <li><a href="news.html">News</a></li>
+                <li><a href="presentations.html">Talks</a></li>
                 <li><a href="teaching.html">Teaching</a></li>
-                <li><a href="collaborators.html">Collaborators</a></li>
                 <li><a href="education.html">CV</a></li>
-                <li><a href="presentations.html">Talks & Posters</a></li>
+                <li class="nav-students"><a href="students.html">Students</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
@@ -61,16 +60,16 @@
         <div class="hero">
           <div class="wrap hero-grid">
             <div class="hero-photo">
-              <img src="assets/images/lab/bradley-martin-2025.jpg" alt="Portrait of Dr. Bradley T. Martin" width="768" height="1024">
+              <img src="assets/images/lab/bradley-martin-headshot.jpg" alt="Portrait of Dr. Bradley T. Martin" width="768" height="1024">
             </div>
             <div>
-              <span class="tag pink">Welcome to the Martin Lab</span>
+              <span class="tag pink">Genomic data science &middot; AI &middot; Open-source software</span>
               <h1>Bradley T. Martin, Ph.D.</h1>
               <p class="role">Assistant Professor of Genomic Data Science &amp; Systems Biology</p>
               <p class="org">Department of Biological Sciences &middot; Seton Hall University &middot; South Orange, NJ</p>
-              <p>The Martin Lab builds AI and machine-learning tools that help biologists get more out of genomic data,
-                 then uses them to answer questions about evolution, hybridization, and conservation. We write
-                 open-source software that real people can actually install and use.</p>
+              <p>I build AI and machine-learning software that turns large, messy genomic datasets into answers for
+                 conservation, wildlife management, and evolutionary biology. Software I've built or co-developed has been
+                 downloaded more than 170,000 times and is cited by researchers in 20+ countries.</p>
               <div class="btn-row">
                 <a class="btn" href="assets/cv/BradleyMartin_CV.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download CV</a>
                 <a class="btn cyan" href="mailto:bradley.martin@shu.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me</a>
@@ -82,8 +81,35 @@
         </div>
 
         <div class="wrap">
+          <section aria-label="Impact at a glance">
+            <div class="stats"><a class="stat pink" href="impact.html"><span class="num">170,000+</span><span class="lbl">PyPI downloads</span><span class="src">all time, SNPio + PG-SUI + GeoGenIE</span></a><a class="stat " href="impact.html"><span class="num">31,500+</span><span class="lbl">Docker image pulls</span><span class="src">ClineHelpR, SNPio, PG-SUI</span></a><a class="stat lime" href="impact.html#citations"><span class="num">295</span><span class="lbl">Citations</span><span class="src">h-index 9 (OpenAlex)</span></a><a class="stat violet" href="impact.html#who"><span class="num">20+</span><span class="lbl">Countries</span><span class="src">where researchers cite our software</span></a></div>
+            <p class="note">Numbers as of December 2, 2026. <a href="impact.html">See the full impact breakdown</a>.</p>
+          </section>
+
+          <section aria-labelledby="bring">
+            <h2 id="bring">What I Bring</h2>
+            <div class="grid grid-3">
+              <div class="card accent-pink">
+                <h3>AI for genomic data</h3>
+                <p>Machine- and deep-learning methods for some of the hardest steps in population genomics: filling in missing
+                   genotypes, predicting where a sample came from, and delimiting species objectively.</p>
+              </div>
+              <div class="card accent-cyan">
+                <h3>Research software people use</h3>
+                <p>Documented, versioned, and packaged for PyPI, conda, and Docker. SNPio alone has shipped
+                   109 releases since 2023, and my tools have
+                   175 releases in all.</p>
+              </div>
+              <div class="card accent-lime">
+                <h3>Academic and industry experience</h3>
+                <p>More than 12 years of genomic data analysis, including algorithm development for clinical Oxford Nanopore
+                   sequencing as a Senior Bioinformatics Analyst at Asuragen (Bio-Techne).</p>
+              </div>
+            </div>
+          </section>
+
           <section class="grid grid-2" aria-label="About">
-            <div class="card accent-pink">
+            <div class="card accent-violet">
               <h2>About Me</h2>
               <p>I'm a computational biologist who started out chasing box turtles. I earned my B.S. and M.S. in Biology at
                  the University of Texas at Tyler, studying the phylogeography of North American box turtles, and my Ph.D.
@@ -97,37 +123,47 @@
                  <a href="software.html#snpio">SNPio</a>, <a href="software.html#geogenie">GeoGenIE</a>,
                  <a href="software.html#pg-sui">PG-SUI</a>, and <a href="software.html#super-deli">Super Deli</a>,
                  and I teach Biostatistics, Genetics, Human Genetics, and AI for Biologists.</p>
-              <p><strong>Prospective students:</strong> I'm recruiting motivated graduate and undergraduate researchers.
-                 No prior coding experience required, just curiosity. <a href="contact.html">Get in touch!</a></p>
             </div>
-            <div class="card accent-cyan">
-              <h2>Fun Facts</h2>
+            <div class="card accent-orange">
+              <h2>Work With Me</h2>
+              <p>I'm open to research collaborations, joint grant proposals, invited talks and workshops, and partnerships
+                 with agencies, museums, and other groups that need population genomic analysis or machine learning.</p>
               <ul class="facts">
-                <li><span class="icon" style="background:var(--lime)"><i class="fa-solid fa-football" aria-hidden="true"></i></span>
-                    <span>I'm an avid fantasy football player, currently in <strong>13 dynasty leagues</strong> (yes, thirteen).</span></li>
-                <li><span class="icon" style="background:var(--sky)"><i class="fa-solid fa-baseball" aria-hidden="true"></i></span>
-                    <span>I play fantasy baseball too.</span></li>
-                <li><span class="icon" style="background:#FFB3DF"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
-                    <span>Lifelong Star Trek fan. <em>Deep Space Nine</em> and <em>The Next Generation</em> are the best Treks. Engage!</span></li>
-                <li><span class="icon" style="background:var(--butter)"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-                    <span>I've written my own fantasy football tools, like a dynasty trade calculator and a kicker draft-pick tracker.</span></li>
-                <li><span class="icon" style="background:#8FF0CE"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-                    <span>My first research love was box turtles, and they still show up in my work.</span></li>
+                <li><span class="icon" style="background:var(--sky)"><i class="fa-solid fa-dna" aria-hidden="true"></i></span>
+                    <span>Population genomics, phylogenomics, hybridization, and conservation genetics</span></li>
+                <li><span class="icon" style="background:var(--lime)"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                    <span>Machine learning and deep learning for genotype data</span></li>
+                <li><span class="icon" style="background:#FFB3DF"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                    <span>Research software design, packaging, and documentation</span></li>
               </ul>
+              <div class="btn-row small">
+                <a class="btn pink" href="contact.html">Get in touch</a>
+                <a class="btn cyan" href="research.html#collaborators">Current collaborators</a>
+              </div>
             </div>
           </section>
 
           <section class="grid grid-2" aria-label="Highlights">
             <div class="card accent-lime">
-              <h2>Lab News</h2>
-              <ul class="timeline"><li><span class="when">November 2026</span><strong>Diego Ramirez presents new SNPio features at MACUB</strong></li><li><span class="when">July 2026</span><strong>SNPio is published in BMC Bioinformatics!</strong></li><li><span class="when">April 2026</span><strong>Two poster prizes at the Petersheim Biosymposium!</strong></li><li><span class="when">2025</span><strong>GeoGenIE is published in Bioinformatics Advances</strong></li></ul>
+              <h2>Latest News</h2>
+              <ul class="timeline"><li><span class="when">Spring 2027</span><strong>New course: AI for Biologists</strong></li><li><span class="when">July 2026</span><strong>SNPio is published in BMC Bioinformatics!</strong></li><li><span class="when">2025</span><strong>GeoGenIE is published in Bioinformatics Advances</strong></li><li><span class="when">2025</span><strong>Seton Hall research grant for AI in genomics</strong></li></ul>
               <a class="btn pink" href="news.html">More Martin Lab news</a>
             </div>
-            <div class="card accent-violet">
+            <div class="card accent-cyan">
               <h2>Our Software</h2>
               <p>Open-source tools for population genomics, machine learning, and hybrid zone analysis.</p>
               <div class="btn-row small"><a class="btn pink" href="software.html#snpio">SNPio</a><a class="btn cyan" href="software.html#geogenie">GeoGenIE</a><a class="btn lime" href="software.html#pg-sui">PG-SUI</a><a class="btn " href="software.html#super-deli">Super Deli</a><a class="btn sky" href="software.html#clinehelpr">ClineHelpR</a><a class="btn mint" href="software.html#fragmatic">FRAGMATIC</a></div>
+              <p class="note" style="margin-top:1rem"><a href="impact.html">Who uses our software?</a></p>
             </div>
+          </section>
+
+          <section class="callout" aria-labelledby="prospective">
+            <div>
+              <h2 id="prospective">Prospective Students</h2>
+              <p>Thinking about an M.S., a Ph.D., or undergraduate research? See why students join the Martin Lab, who's in
+                 the lab, and how to apply.</p>
+            </div>
+            <a class="btn pink" href="students.html">Visit the Students page</a>
           </section>
         </div>
     </main>
